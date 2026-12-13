@@ -108,5 +108,10 @@ function toggleLanguage(){
  ids.forEach((id,i)=>document.getElementById(id).textContent=words[i]);
 }
 </script>
-</body>
+<link rel="manifest" href="/fixhome-app/manifest.json">
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/fixhome-app/service-worker.js");
+}
+</script></body>
 </html>
