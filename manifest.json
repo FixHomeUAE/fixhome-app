@@ -1,3 +1,4 @@
+
 {
   "name": "FixHome",
   "short_name": "FixHome",
@@ -6,7 +7,14 @@
   "scope": "/fixhome-app/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0d6efd",
+  "theme_color": "#102f59",
   "orientation": "portrait",
-  "icons": []
+  "icons": [
+    {
+      "src": "/fixhome-app/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
