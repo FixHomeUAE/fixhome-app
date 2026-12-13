@@ -1,0 +1,12 @@
+{
+  "name": "FixHome",
+  "short_name": "FixHome",
+  "description": "Your Home. Our Care.",
+  "start_url": "/fixhome-app/",
+  "scope": "/fixhome-app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "orientation": "portrait",
+  "icons": []
+}
