@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f59">
+<title>FixHome | Home Maintenance UAE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17365d}
+header{background:#102f59;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:30px;font-weight:bold}
+.logo span{color:#ff8b25}
+button,a{cursor:pointer}
+.lang{background:#ff8b25;color:white;border:0;border-radius:8px;padding:10px 18px;font-weight:bold}
+.hero{text-align:center;padding:65px 18px;background:linear-gradient(135deg,#eaf3ff,#fff)}
+.hero h1{font-size:42px;margin:0 0 14px}
+.hero p{font-size:19px;color:#52677f}
+.primary{display:inline-block;background:#ff8b25;color:white;text-decoration:none;padding:15px 25px;border-radius:9px;font-weight:bold;margin-top:18px}
+section{padding:35px 6%;text-align:center}
+h2{font-size:28px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
+.card{background:white;border-radius:14px;padding:28px 15px;box-shadow:0 3px 14px #17365d12}
+.card .emoji{font-size:42px}
+.card h3{margin-bottom:8px}
+.card p{color:#65758a}
+.contact{background:#eaf3ff;padding:35px 15px;text-align:center}
+.whatsapp{display:inline-block;background:#168c53;color:white;padding:14px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
+footer{background:#102f59;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Fix<span>Home</span></div>
+  <button class="lang" onclick="toggleLanguage()">العربية / English</button>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 id="title">Your Home. Our Care.</h1>
+    <p id="subtitle">Reliable home maintenance services across the UAE.</p>
+    <a class="primary" id="request" href="https://sites.google.com/view/fixhome-uae" target="_blank">Request a Service</a>
+  </div>
+
+  <section>
+    <h2 id="servicesTitle">Our Services</h2>
+    <div class="services">
+      <div class="card">
+        <div class="emoji">❄️</div>
+        <h3 id="s1">AC & Refrigeration</h3>
+        <p id="d1">Air conditioning installation and maintenance.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">⚡</div>
+        <h3 id="s2">Electrical Services</h3>
+        <p id="d2">Home electrical repair and maintenance.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🚰</div>
+        <h3 id="s3">Plumbing Services</h3>
+        <p id="d3">Water leaks, pipes and plumbing repairs.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🛠️</div>
+        <h3 id="s4">General Maintenance</h3>
+        <p id="d4">General home repair and maintenance.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <h2 id="contactTitle">Need help with your home?</h2>
+    <p id="contactText">Contact FixHome and tell us what you need.</p>
+    <a class="whatsapp" id="whatsapp" href="https://wa.me/971528433991" target="_blank">Contact us on WhatsApp</a>
+  </div>
+</main>
+
+<footer>© 2026 FixHome UAE | Your Home. Our Care.</footer>
+
+<script>
+let arabic=false;
+function toggleLanguage(){
+ arabic=!arabic;
+ document.documentElement.lang=arabic?'ar':'en';
+ document.documentElement.dir=arabic?'rtl':'ltr';
+ const words=arabic?[
+ 'منزلك مسؤوليتنا','خدمات صيانة منزلية موثوقة في جميع أنحاء الإمارات.',
+ 'اطلب خدمة الآن','خدماتنا',
+ 'تكييف وتبريد','تركيب وصيانة أجهزة التكييف.',
+ 'خدمات الكهرباء','إصلاح وصيانة كهرباء المنزل.',
+ 'خدمات السباكة','إصلاح تسربات المياه والأنابيب.',
+ 'الصيانة المنزلية العامة','إصلاحات وصيانة منزلية متنوعة.',
+ 'هل تحتاج إلى مساعدة في منزلك؟',
+ 'تواصل مع FixHome وأخبرنا بما تحتاجه.',
+ 'تواصل معنا عبر واتساب'
+ ]:[
+ 'Your Home. Our Care.','Reliable home maintenance services across the UAE.',
+ 'Request a Service','Our Services',
+ 'AC & Refrigeration','Air conditioning installation and maintenance.',
+ 'Electrical Services','Home electrical repair and maintenance.',
+ 'Plumbing Services','Water leaks, pipes and plumbing repairs.',
+ 'General Maintenance','General home repair and maintenance.',
+ 'Need help with your home?','Contact FixHome and tell us what you need.',
+ 'Contact us on WhatsApp'
+ ];
+ const ids=['title','subtitle','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp'];
+ ids.forEach((id,i)=>document.getElementById(id).textContent=words[i]);
+}
+</script>
+</body>
+</html>
