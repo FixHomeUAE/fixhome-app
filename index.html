@@ -2,7 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<link rel="manifest" href="/fixhome-app/manifest.json">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102f59">
 <title>FixHome | Home Maintenance UAE</title>
@@ -108,7 +109,7 @@ function toggleLanguage(){
  ids.forEach((id,i)=>document.getElementById(id).textContent=words[i]);
 }
 </script>
-<link rel="manifest" href="/fixhome-app/manifest.json">
+
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/fixhome-app/service-worker.js");
