@@ -35,6 +35,12 @@ textarea{min-height:88px;resize:vertical}
 .consent input{width:auto;margin-top:4px}
 .submit{width:100%;background:#168c53;color:white;border:0;border-radius:10px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer}
 .back{display:block;text-align:center;margin-top:18px;color:#102f59;font-weight:bold}
+.account-note{display:none;background:#fff3e6;border:1px solid #ff8b25;border-radius:12px;padding:16px 18px;line-height:1.7;margin-bottom:18px;text-align:center;font-weight:bold}
+.confirm-panel{display:none;background:white;border-radius:16px;padding:28px 24px;box-shadow:0 3px 14px #17365d14;text-align:center;line-height:1.8}
+.confirm-panel h2{margin:0 0 10px}
+.confirm-panel a,.confirm-panel button{display:block;width:100%;margin-top:12px;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.confirm-panel .home{background:#168c53;color:white}
+.confirm-panel .logout{background:#b42318;color:white}
 @media(max-width:640px){.grid{grid-template-columns:1fr}form{padding:18px}.intro h1{font-size:29px}}
 </style>
 </head>
@@ -52,6 +58,18 @@ textarea{min-height:88px;resize:vertical}
   <div class="intro">
     <h1 data-i18n="title">Register as a Technician</h1>
     <p data-i18n="subtitle">Join the FixHome team across the UAE. Registration is reviewed personally, and submitting this form does not guarantee approval.</p>
+  </div>
+
+  <div class="account-note" id="accountNote">
+    <div id="accountNoteText"></div>
+    <button type="button" id="noteLogout" onclick="logoutAccount()" style="margin-top:10px;background:#b42318;color:white;border:0;border-radius:9px;padding:11px 22px;font-weight:bold;cursor:pointer"></button>
+  </div>
+
+  <div class="confirm-panel" id="confirmPanel">
+    <h2 data-i18n="accountCreated">Technician account created</h2>
+    <p data-i18n="accountPending">Your account is pending review and approval. Registration does not guarantee approval. After approval, job requests will reach you on WhatsApp.</p>
+    <a class="home" href="index.html" data-i18n="openTechHome">Open my technician home</a>
+    <button class="logout" type="button" onclick="logoutAccount()" data-i18n="logout">Log out</button>
   </div>
 
   <form id="registrationForm">
@@ -154,7 +172,7 @@ textarea{min-height:88px;resize:vertical}
           <option value="Full-time" data-i18n="fullTime">Full-time</option>
           <option value="Part-time" data-i18n="partTime">Part-time</option>
           <option value="Evenings and weekends" data-i18n="evenings">Evenings and weekends</option>
-          <option value="Emergencies too" data-i18n="emergencies">Emergencies too</option>
+          <option value="Emergencies too" data-i18n="emergencies">Also available for emergencies</option>
         </select>
       </div>
       <div class="field">
@@ -210,14 +228,20 @@ const translations = {
     languages:'Languages you speak', arabic:'Arabic', english:'English', urdu:'Urdu', hindi:'Hindi',
     transport:'Transport *', ownCar:'Own car', motorcycle:'Motorcycle', companyTransport:'Company transport', noTransport:'No transport',
     tools:'Do you have your own tools? *', fullTools:'Yes, full tools', basicTools:'Basic tools only', noTools:'No',
-    availability:'Availability *', fullTime:'Full-time', partTime:'Part-time', evenings:'Evenings and weekends', emergencies:'Emergencies too',
+    availability:'Availability *', fullTime:'Full-time', partTime:'Part-time', evenings:'Evenings and weekends', emergencies:'Also available for emergencies',
     workStatus:'Current work status *', independent:'Independent', employee:'Company employee', looking:'Looking for work',
     cv:'CV (optional) — it strengthens your application and speeds up review', cvYes:'I will email my CV to fixhome@muse.ai', cvEmailLink:'Send CV to fixhome@muse.ai', cvNo:'I do not have a CV',
     notes:'Anything else we should know?',
     photosNote:'Email your CV (optional) to fixhome@muse.ai and attach photos of your previous work in the WhatsApp chat. A CV is not required, but it strengthens your application and speeds up review. Do not send ID copies at this stage.',
     consent:'I agree to be contacted about my application, and I understand that registration does not mean approval.',
     submit:'Send registration via WhatsApp', back:'Back to FixHome',
-    whatsappError:'Please enter a valid WhatsApp number (digits only, at least 9 digits, optional + at the start).'
+    whatsappError:'Please enter a valid WhatsApp number (digits only, at least 9 digits, optional + at the start).',
+    loggedInTech:'You are logged in as a technician. You can update your details below and send them again.',
+    loggedInCustomer:'You are logged in with a customer account. Log out first to register as a technician.',
+    logout:'Log out', logoutConfirm:'Log out of this account on this device?',
+    accountCreated:'Technician account created',
+    accountPending:'Your account is pending review and approval. Registration does not guarantee approval. After approval, job requests will reach you on WhatsApp.',
+    openTechHome:'Open my technician home', updateSubmit:'Send updated details via WhatsApp',
   },
   ar: {
     title:'سجّل كفني',
@@ -238,7 +262,13 @@ const translations = {
     photosNote:'أرسل سيرتك الذاتية (اختيارية) إلى fixhome@muse.ai وأرفق صور أعمالك السابقة في محادثة الواتساب. السيرة الذاتية ليست شرطًا، لكنها تقوّي فرص قبولك وتسرّع المراجعة. لا ترسل نسخ الهوية في هذه المرحلة.',
     consent:'أوافق على التواصل معي بخصوص طلبي، وأفهم أن التسجيل لا يعني الاعتماد.',
     submit:'إرسال التسجيل عبر واتساب', back:'العودة إلى FixHome',
-    whatsappError:'من فضلك أدخل رقم واتساب صحيحًا (أرقام فقط، 9 أرقام على الأقل، ويمكن أن يبدأ بـ +).'
+    whatsappError:'من فضلك أدخل رقم واتساب صحيحًا (أرقام فقط، 9 أرقام على الأقل، ويمكن أن يبدأ بـ +).',
+    loggedInTech:'أنت مسجّل الدخول بحساب فني. يمكنك تحديث بياناتك بالأسفل وإرسالها من جديد.',
+    loggedInCustomer:'أنت مسجّل الدخول بحساب عميل. سجّل الخروج أولًا للتسجيل كفني.',
+    logout:'تسجيل الخروج', logoutConfirm:'تسجيل الخروج من هذا الحساب على هذا الجهاز؟',
+    accountCreated:'تم إنشاء حساب الفني',
+    accountPending:'حسابك قيد المراجعة والاعتماد. التسجيل لا يعني الاعتماد. بعد الاعتماد ستصلك طلبات الشغل عبر واتساب.',
+    openTechHome:'افتح صفحة حسابي كفني', updateSubmit:'إرسال البيانات المحدثة عبر واتساب',
   },
   ur: {
     title:'ٹیکنیشن کے طور پر رجسٹر کریں',
@@ -259,7 +289,13 @@ const translations = {
     photosNote:'اپنی سی وی (اختیاری) fixhome@muse.ai پر ای میل کریں اور پچھلے کام کی تصاویر واٹس ایپ چیٹ میں بھیجیں۔ سی وی لازمی نہیں ہے، لیکن اس سے آپ کی درخواست مضبوط ہوگی اور جائزہ جلد ہوگا۔ اس مرحلے پر شناختی کارڈ کی کاپی نہ بھیجیں۔',
     consent:'میں اپنی درخواست کے بارے میں رابطے پر متفق ہوں، اور سمجھتا ہوں کہ رجسٹریشن کا مطلب منظوری نہیں ہے۔',
     submit:'واٹس ایپ کے ذریعے رجسٹریشن بھیجیں', back:'FixHome پر واپس جائیں',
-    whatsappError:'براہ کرم درست واٹس ایپ نمبر درج کریں (صرف ہندسے، کم از کم 9 ہندسے، شروع میں + ہو سکتا ہے)۔'
+    whatsappError:'براہ کرم درست واٹس ایپ نمبر درج کریں (صرف ہندسے، کم از کم 9 ہندسے، شروع میں + ہو سکتا ہے)۔',
+    loggedInTech:'آپ ٹیکنیشن اکاؤنٹ سے لاگ ان ہیں۔ آپ نیچے اپنی تفصیلات اپ ڈیٹ کر کے دوبارہ بھیج سکتے ہیں۔',
+    loggedInCustomer:'آپ کسٹمر اکاؤنٹ سے لاگ ان ہیں۔ ٹیکنیشن کے طور پر رجسٹر کرنے کے لیے پہلے لاگ آؤٹ کریں۔',
+    logout:'لاگ آؤٹ', logoutConfirm:'اس ڈیوائس پر اس اکاؤنٹ سے لاگ آؤٹ کریں؟',
+    accountCreated:'ٹیکنیشن اکاؤنٹ بن گیا',
+    accountPending:'آپ کا اکاؤنٹ جائزے اور منظوری کے مرحلے میں ہے۔ رجسٹریشن کا مطلب منظوری نہیں ہے۔ منظوری کے بعد کام واٹس ایپ پر ملیں گے۔',
+    openTechHome:'میرا ٹیکنیشن ہوم کھولیں', updateSubmit:'اپ ڈیٹ شدہ تفصیلات واٹس ایپ سے بھیجیں',
   }
 };
 
@@ -282,12 +318,35 @@ function setLanguage(lang) {
   document.querySelectorAll('.lang').forEach(button =>
     button.classList.toggle('active', button.dataset.lang === lang));
   try { localStorage.setItem('fixhome-lang', lang); } catch (e) {}
+  if (typeof renderAccountState === 'function') renderAccountState();
+}
+
+const ACCOUNT_KEY='fixhome-account';
+function getAccount(){try{const a=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');return (a&&(a.role==='customer'||a.role==='technician'))?a:null;}catch(e){return null;}}
+function logoutAccount(){if(!confirm(translations[currentLanguage].logoutConfirm))return;try{localStorage.removeItem(ACCOUNT_KEY);}catch(e){}window.location.href='index.html';}
+function renderAccountState(){
+  const acc=getAccount();const w=translations[currentLanguage];
+  const note=document.getElementById('accountNote');
+  if(!acc){note.style.display='none';return;}
+  note.style.display='block';
+  document.getElementById('noteLogout').textContent=w.logout;
+  if(acc.role==='customer'){
+    document.getElementById('accountNoteText').textContent=w.loggedInCustomer;
+    document.getElementById('registrationForm').style.display='none';
+  }else{
+    document.getElementById('accountNoteText').textContent=w.loggedInTech+' ('+acc.name+')';
+    const set=(id,v)=>{const el=document.getElementById(id);if(el&&v)el.value=v;};
+    set('fullName',acc.name);set('whatsapp',acc.whatsapp);set('emirate',acc.emirate);
+    set('areas',acc.areas);set('service',acc.service);set('availability',acc.availability);
+    document.querySelector('[data-i18n="submit"]').textContent=w.updateSubmit;
+  }
 }
 
 const params = new URLSearchParams(window.location.search);
 let savedLanguage = params.get('lang') || 'en';
 try { savedLanguage = params.get('lang') || localStorage.getItem('fixhome-lang') || 'en'; } catch (e) {}
 setLanguage(savedLanguage);
+renderAccountState();
 
 document.getElementById('registrationForm').addEventListener('submit', function (event) {
   event.preventDefault();
@@ -323,6 +382,14 @@ document.getElementById('registrationForm').addEventListener('submit', function 
       : 'سأرسل سيرتي الذاتية إلى fixhome@muse.ai وأرفق صور أعمالي السابقة في هذه المحادثة.'
   ];
   window.open('https://wa.me/971528433991?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify({role:'technician',
+    name:String(data.get('fullName')||'').trim(),whatsapp:whatsappNumber,
+    emirate:data.get('emirate'),areas:String(data.get('areas')||'').trim(),
+    service:data.get('service'),availability:data.get('availability')}));}catch(e){}
+  document.getElementById('registrationForm').style.display='none';
+  document.getElementById('accountNote').style.display='none';
+  document.getElementById('confirmPanel').style.display='block';
+  window.scrollTo(0,0);
 });
 </script>
 

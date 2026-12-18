@@ -45,6 +45,23 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 .bottom-tech{background:#ff8b25}
 .install-btn{display:none;background:#102f59;color:white;border:0;padding:13px 24px;border-radius:9px;font-weight:bold;margin-top:14px;font-size:16px}
 .install-hint{display:none;color:#52677f;font-size:15px;margin-top:12px}
+.account-bar{display:none;background:#fff;border-bottom:1px solid #dbe4f0;padding:12px 6%;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold}
+.account-bar button,.tech-home button,.customer-form button{border:0;border-radius:9px;padding:12px 20px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-navy{background:#102f59;color:white}.btn-orange{background:#ff8b25;color:white}.btn-green{background:#168c53;color:white}.btn-grey{background:#e7edf5;color:#17365d}
+.logout-btn{background:#b42318;color:white}
+.customer-form{display:none;max-width:560px;margin:24px auto;background:white;border-radius:16px;padding:24px;box-shadow:0 3px 14px #17365d14;text-align:start}
+.customer-form label{display:block;font-weight:bold;margin:14px 0 7px}
+.customer-form input,.customer-form select{width:100%;padding:13px;border:1px solid #cbd6e4;border-radius:9px;font:inherit;background:white;color:#17365d}
+.customer-form .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.tech-home{display:none;max-width:640px;margin:28px auto;padding:0 16px}
+.tech-card{background:white;border-radius:16px;padding:28px 24px;box-shadow:0 3px 14px #17365d14;text-align:center}
+.tech-card h1{font-size:30px;margin:0 0 8px}
+.status-badge{display:inline-block;background:#fff3e6;color:#9a4a00;border:1px solid #ff8b25;border-radius:999px;padding:7px 16px;font-weight:bold;margin:10px 0}
+.tech-details{text-align:start;background:#f4f7fb;border-radius:12px;padding:16px 18px;line-height:1.9;margin:18px 0}
+.tech-note{color:#52677f;line-height:1.7}
+.tech-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.tech-actions a{text-decoration:none;color:white;font-weight:bold;padding:14px;border-radius:10px}
+.tech-actions .wa{background:#168c53}.tech-actions .upd{background:#ff8b25}
 </style>
 </head>
 <body>
@@ -57,7 +74,51 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
   </div>
 </header>
 
-<main>
+<div class="account-bar" id="accountBar">
+  <span id="accountBarText"></span>
+  <span>
+    <button class="btn-navy" id="createCustomerBtn" type="button" onclick="toggleCustomerForm(true)"></button>
+    <button class="logout-btn" id="barLogoutBtn" type="button" onclick="logoutAccount()" style="display:none"></button>
+  </span>
+</div>
+
+<form class="customer-form" id="customerForm">
+  <h2 id="customerFormTitle" style="margin-top:0"></h2>
+  <label for="custName" id="custNameLabel"></label>
+  <input id="custName" autocomplete="name" required>
+  <label for="custWhatsapp" id="custWhatsappLabel"></label>
+  <input id="custWhatsapp" type="tel" autocomplete="tel" placeholder="+971..." required>
+  <label for="custEmirate" id="custEmirateLabel"></label>
+  <select id="custEmirate" required>
+    <option value="" id="custChoose"></option>
+    <option value="Abu Dhabi">Abu Dhabi</option><option value="Dubai">Dubai</option>
+    <option value="Sharjah">Sharjah</option><option value="Ajman">Ajman</option>
+    <option value="Umm Al Quwain">Umm Al Quwain</option><option value="Ras Al Khaimah">Ras Al Khaimah</option>
+    <option value="Fujairah">Fujairah</option>
+  </select>
+  <label for="custArea" id="custAreaLabel"></label>
+  <input id="custArea" required>
+  <div class="row">
+    <button class="btn-green" type="submit" id="custSubmit"></button>
+    <button class="btn-grey" type="button" id="custCancel" onclick="toggleCustomerForm(false)"></button>
+  </div>
+</form>
+
+<div class="tech-home" id="techHome">
+  <div class="tech-card">
+    <h1 id="techGreeting"></h1>
+    <div class="status-badge" id="techStatus"></div>
+    <div class="tech-details" id="techDetails"></div>
+    <p class="tech-note" id="techNote"></p>
+    <div class="tech-actions">
+      <a class="wa" id="techWhatsapp" href="https://wa.me/971528433991" target="_blank" rel="noopener"></a>
+      <a class="upd" id="techUpdate" href="technician-registration.html"></a>
+      <button class="logout-btn" type="button" id="techLogout" onclick="logoutAccount()"></button>
+    </div>
+  </div>
+</div>
+
+<main id="customerHome">
   <div class="hero">
     <h1 id="title">Your Home. Our Care.</h1>
     <p id="subtitle">Reliable home maintenance services across the UAE.</p>
@@ -106,7 +167,7 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 
 <footer id="footer">© 2026 FixHome UAE | Your Home. Our Care.</footer>
 
-<div class="bottom-bar">
+<div class="bottom-bar" id="bottomBar">
   <a class="bottom-order" id="bottomOrder" href="https://wa.me/971528433991" target="_blank" rel="noopener">Order maintenance on WhatsApp</a>
   <a class="bottom-tech" id="bottomTech" href="https://wa.me/971528433991" target="_blank" rel="noopener">Register as a technician</a>
 </div>
@@ -137,6 +198,16 @@ const translations = {
     bottomOrder: 'Order maintenance on WhatsApp',
     bottomTech: 'Register as a technician',
     orderMessage: 'Hello FixHome, I would like to request home maintenance.',
+    createCustomerAccount:'Create a customer account', customerAccount:'Customer account', logout:'Log out',
+    helloCustomer:'Hello', customerFormTitle:'Create your customer account',
+    custNameLabel:'Full name *', custWhatsappLabel:'WhatsApp number *', custEmirateLabel:'Emirate *', custAreaLabel:'Your area *', custChoose:'Choose',
+    custSubmit:'Create account', custCancel:'Cancel',
+    whatsappError:'Please enter a valid WhatsApp number (digits only, at least 9 digits, optional + at the start).',
+    logoutConfirm:'Log out of this account on this device?',
+    techGreeting:'Hello', techStatus:'Technician account — pending review',
+    techNote:'Your registration is being reviewed personally. After approval, job requests matching your trade and area will be sent to you on WhatsApp.',
+    techWhatsapp:'Contact FixHome on WhatsApp', techUpdate:'Update my registration details',
+    lblTrade:'Trade', lblEmirate:'Emirate', lblAreas:'Areas', lblAvailability:'Availability', lblName:'Name', lblArea:'Area',
     techMessage: 'Hello FixHome, I would like to register as a technician. My service is: ... My area is: ...'
   },
   ar: {
@@ -163,12 +234,22 @@ const translations = {
     bottomOrder: 'اطلب صيانة واتساب',
     bottomTech: 'سجّل كفني',
     orderMessage: 'مرحبًا FixHome، أريد طلب صيانة منزلية.',
+    createCustomerAccount:'إنشاء حساب عميل', customerAccount:'حساب عميل', logout:'تسجيل الخروج',
+    helloCustomer:'مرحبًا', customerFormTitle:'أنشئ حسابك كعميل',
+    custNameLabel:'الاسم الكامل *', custWhatsappLabel:'رقم الواتساب *', custEmirateLabel:'الإمارة *', custAreaLabel:'منطقتك *', custChoose:'اختر',
+    custSubmit:'إنشاء الحساب', custCancel:'إلغاء',
+    whatsappError:'من فضلك أدخل رقم واتساب صحيحًا (أرقام فقط، 9 أرقام على الأقل، ويمكن أن يبدأ بـ +).',
+    logoutConfirm:'تسجيل الخروج من هذا الحساب على هذا الجهاز؟',
+    techGreeting:'مرحبًا', techStatus:'حساب فني — قيد المراجعة',
+    techNote:'تسجيلك تتم مراجعته شخصيًا. بعد الاعتماد، ستصلك طلبات الشغل المناسبة لتخصصك ومنطقتك عبر واتساب.',
+    techWhatsapp:'تواصل مع FixHome واتساب', techUpdate:'تحديث بيانات تسجيلي',
+    lblTrade:'التخصص', lblEmirate:'الإمارة', lblAreas:'المناطق', lblAvailability:'التوفر', lblName:'الاسم', lblArea:'المنطقة',
     techMessage: 'مرحبًا FixHome، أريد التسجيل كفني. خدمتي: ... منطقتي: ...'
   },
   ur: {
     title: 'آپ کا گھر، ہماری ذمہ داری۔',
     subtitle: 'متحدہ عرب امارات بھر میں قابلِ اعتماد گھریلو مرمت کی خدمات۔',
-    visitInfo: 'وزٹ اور معائنہ: 50 درہم، مرمت کی قیمت سے منہا ہوگا۔ روزانہ صبح 8 سے رات 10 بجے۔ اوقاتِ کار سے باہر ایمرجنسی: مزدوری پر +50%۔ اسپیئر پارٹس الگ سے؛ حتمی قیمت کام شروع ہونے سے پہلے آپ کی منظوری سے۔',
+    visitInfo: 'وزٹ اور معائنہ: 50 درہم، مرمت کی قیمت سے منہا ہوگا۔ روزانہ صبح 8 سے رات 10 بجے۔ اوقاتِ کار سے باہر ایمرجنسی: مزدوری پر +50%۔ اسپیئر پارٹس الگ سے؛ حتمی قیمت کام شروع ہونے سے پہلے آپ کی منظوری سے طے ہوگی۔',
     installBtn: 'FixHome ایپ انسٹال کریں',
     installHint: 'آئی فون پر: شیئر دبائیں، پھر ہوم اسکرین میں شامل کریں۔',
     p1: '149 درہم سے شروع', p2: '129 درہم سے شروع', p3: '129 درہم سے شروع', p4: '99 درہم سے شروع',
@@ -189,25 +270,94 @@ const translations = {
     bottomOrder: 'واٹس ایپ پر سروس منگوائیں',
     bottomTech: 'ٹیکنیشن کے طور پر رجسٹر کریں',
     orderMessage: 'السلام علیکم FixHome، مجھے گھر کی مرمت کی سروس درکار ہے۔',
+    createCustomerAccount:'کسٹمر اکاؤنٹ بنائیں', customerAccount:'کسٹمر اکاؤنٹ', logout:'لاگ آؤٹ',
+    helloCustomer:'السلام علیکم', customerFormTitle:'اپنا کسٹمر اکاؤنٹ بنائیں',
+    custNameLabel:'پورا نام *', custWhatsappLabel:'واٹس ایپ نمبر *', custEmirateLabel:'امارت *', custAreaLabel:'آپ کا علاقہ *', custChoose:'منتخب کریں',
+    custSubmit:'اکاؤنٹ بنائیں', custCancel:'منسوخ کریں',
+    whatsappError:'براہ کرم درست واٹس ایپ نمبر درج کریں (صرف ہندسے، کم از کم 9 ہندسے، شروع میں + ہو سکتا ہے)۔',
+    logoutConfirm:'اس ڈیوائس پر اس اکاؤنٹ سے لاگ آؤٹ کریں؟',
+    techGreeting:'السلام علیکم', techStatus:'ٹیکنیشن اکاؤنٹ — زیرِ جائزہ',
+    techNote:'آپ کی رجسٹریشن کا ذاتی طور پر جائزہ لیا جا رہا ہے۔ منظوری کے بعد آپ کے ہنر اور علاقے کے مطابق کام واٹس ایپ پر بھیجے جائیں گے۔',
+    techWhatsapp:'FixHome سے واٹس ایپ پر رابطہ کریں', techUpdate:'میری رجسٹریشن کی تفصیلات اپ ڈیٹ کریں',
+    lblTrade:'ہنر', lblEmirate:'امارت', lblAreas:'علاقے', lblAvailability:'دستیابی', lblName:'نام', lblArea:'علاقہ',
     techMessage: 'السلام علیکم FixHome، مجھے ٹیکنیشن کے طور پر رجسٹر کرنا ہے۔ میری سروس: ... میرا علاقہ: ...'
   }
 };
 
+const ACCOUNT_KEY='fixhome-account';
+let currentLang='en';
+function getAccount(){try{const a=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');return (a&&(a.role==='customer'||a.role==='technician'))?a:null;}catch(e){return null;}}
+function saveAccount(a){try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(a));}catch(e){}}
+function toggleCustomerForm(show){document.getElementById('customerForm').style.display=show?'block':'none';}
+function logoutAccount(){const w=translations[currentLang];if(!confirm(w.logoutConfirm))return;try{localStorage.removeItem(ACCOUNT_KEY);}catch(e){}toggleCustomerForm(false);renderAccount();}
+const valueLabels={
+ 'AC & Refrigeration':{en:'AC & Refrigeration',ar:'تكييف وتبريد',ur:'ایئر کنڈیشننگ اور ریفریجریشن'},
+ 'Electrical':{en:'Electrical',ar:'كهرباء',ur:'بجلی'},
+ 'Plumbing':{en:'Plumbing',ar:'سباكة',ur:'پلمبنگ'},
+ 'General Maintenance':{en:'General Maintenance',ar:'صيانة عامة',ur:'عام دیکھ بھال'},
+ 'Abu Dhabi':{en:'Abu Dhabi',ar:'أبوظبي',ur:'ابوظہبی'},'Dubai':{en:'Dubai',ar:'دبي',ur:'دبئی'},
+ 'Sharjah':{en:'Sharjah',ar:'الشارقة',ur:'شارجہ'},'Ajman':{en:'Ajman',ar:'عجمان',ur:'عجمان'},
+ 'Umm Al Quwain':{en:'Umm Al Quwain',ar:'أم القيوين',ur:'ام القیوین'},
+ 'Ras Al Khaimah':{en:'Ras Al Khaimah',ar:'رأس الخيمة',ur:'راس الخیمہ'},
+ 'Fujairah':{en:'Fujairah',ar:'الفجيرة',ur:'فجیرہ'},
+ 'Full-time':{en:'Full-time',ar:'دوام كامل',ur:'فل ٹائم'},'Part-time':{en:'Part-time',ar:'دوام جزئي',ur:'پارٹ ٹائم'},
+ 'Evenings and weekends':{en:'Evenings and weekends',ar:'مساءً وفي عطلة نهاية الأسبوع',ur:'شام اور ویک اینڈ'},
+ 'Emergencies too':{en:'Also available for emergencies',ar:'الطوارئ أيضًا',ur:'ایمرجنسی بھی'}};
+function vLabel(v){return (valueLabels[v]&&valueLabels[v][currentLang])||v||'-';}
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderAccount(){
+  const w=translations[currentLang];const acc=getAccount();
+  const isTech=!!acc&&acc.role==='technician';const isCust=!!acc&&acc.role==='customer';
+  document.getElementById('customerHome').style.display=isTech?'none':'block';
+  document.getElementById('bottomBar').style.display=isTech?'none':'flex';
+  document.getElementById('techHome').style.display=isTech?'block':'none';
+  document.body.style.paddingBottom=isTech?'24px':'88px';
+  document.getElementById('bottomTech').style.display=isCust?'none':'block';
+  const bar=document.getElementById('accountBar');
+  bar.style.display=isTech?'none':'flex';
+  document.getElementById('createCustomerBtn').style.display=acc?'none':'inline-block';
+  document.getElementById('barLogoutBtn').style.display=isCust?'inline-block':'none';
+  document.getElementById('accountBarText').textContent=isCust?(w.helloCustomer+' '+acc.name+' — '+w.customerAccount):'';
+  if(isTech){
+    document.getElementById('techGreeting').textContent=w.techGreeting+' '+acc.name;
+    document.getElementById('techDetails').innerHTML=
+      '<div><b>'+esc(w.lblTrade)+':</b> '+esc(vLabel(acc.service))+'</div>'+
+      '<div><b>'+esc(w.lblEmirate)+':</b> '+esc(vLabel(acc.emirate))+'</div>'+
+      '<div><b>'+esc(w.lblAreas)+':</b> '+esc(acc.areas)+'</div>'+
+      '<div><b>'+esc(w.lblAvailability)+':</b> '+esc(vLabel(acc.availability))+'</div>';
+    document.getElementById('techUpdate').href='technician-registration.html?lang='+currentLang;
+  }
+  let msg=w.orderMessage;
+  if(isCust){msg+='\n'+w.lblName+': '+acc.name+'\n'+w.lblEmirate+': '+vLabel(acc.emirate)+'\n'+w.lblArea+': '+acc.area;}
+  document.getElementById('bottomOrder').href='https://wa.me/971528433991?text='+encodeURIComponent(msg);
+}
+document.getElementById('customerForm').addEventListener('submit',function(e){
+  e.preventDefault();const w=translations[currentLang];
+  const num=document.getElementById('custWhatsapp').value.replace(/[\s\-()]/g,'');
+  if(!/^\+?\d{9,15}$/.test(num)){alert(w.whatsappError);document.getElementById('custWhatsapp').focus();return;}
+  saveAccount({role:'customer',name:document.getElementById('custName').value.trim(),whatsapp:num,
+    emirate:document.getElementById('custEmirate').value,area:document.getElementById('custArea').value.trim()});
+  toggleCustomerForm(false);renderAccount();
+});
+
 function setLanguage(lang) {
   if (!translations[lang]) lang = 'en';
+  currentLang = lang;
   const words = translations[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
-  ['title','subtitle','visitInfo','installBtn','installHint','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech']
-    .forEach(id => document.getElementById(id).textContent = words[id]);
-  document.getElementById('bottomOrder').href =
-    'https://wa.me/971528433991?text=' + encodeURIComponent(words.orderMessage);
+  ['title','subtitle','visitInfo','installBtn','installHint','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech','createCustomerBtn','customerFormTitle','custNameLabel','custWhatsappLabel','custEmirateLabel','custAreaLabel','custChoose','custSubmit','custCancel','techStatus','techNote','techWhatsapp','techUpdate']
+    .forEach(id => { const el=document.getElementById(id); if(el&&words[id]) el.textContent = words[id]; });
+  document.getElementById('createCustomerBtn').textContent = words.createCustomerAccount;
+  document.getElementById('barLogoutBtn').textContent = words.logout;
+  document.getElementById('techLogout').textContent = words.logout;
   document.getElementById('bottomTech').href =
     'technician-registration.html?lang=' + lang;
   document.getElementById('bottomTech').removeAttribute('target');
   document.querySelectorAll('.lang').forEach(button =>
     button.classList.toggle('active', button.dataset.lang === lang));
   try { localStorage.setItem('fixhome-lang', lang); } catch (e) {}
+  renderAccount();
 }
 
 let savedLanguage = 'en';
