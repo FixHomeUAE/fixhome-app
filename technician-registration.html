@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="/fixhome-app/manifest.json">
+<link rel="icon" href="/fixhome-app/icon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f59">
+<meta name="description" content="Register as a FixHome technician in the UAE.">
+<title>FixHome | Technician Registration</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17365d}
+header{background:#102f59;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:28px;font-weight:bold;color:white;text-decoration:none}
+.logo span{color:#ff8b25}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.lang{background:transparent;color:white;border:1px solid #ffffff88;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer}
+.lang.active{background:#ff8b25;border-color:#ff8b25}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.intro{text-align:center;margin-bottom:22px}
+.intro h1{font-size:34px;margin:0 0 10px}
+.intro p{color:#52677f;font-size:17px;line-height:1.6;margin:0}
+form{background:white;border-radius:16px;padding:24px;box-shadow:0 3px 14px #17365d14}
+.field{margin-bottom:18px}
+label,.group-label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd6e4;border-radius:9px;font:inherit;background:white;color:#17365d}
+textarea{min-height:88px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.check{display:flex;align-items:center;gap:7px;border:1px solid #cbd6e4;border-radius:9px;padding:10px 12px;font-weight:normal;margin:0;cursor:pointer}
+.check input{width:auto}
+.note{background:#eaf3ff;border-radius:10px;padding:13px 15px;color:#405a78;line-height:1.6;margin-bottom:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:normal;line-height:1.6;cursor:pointer}
+.consent input{width:auto;margin-top:4px}
+.submit{width:100%;background:#168c53;color:white;border:0;border-radius:10px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer}
+.back{display:block;text-align:center;margin-top:18px;color:#102f59;font-weight:bold}
+@media(max-width:640px){.grid{grid-template-columns:1fr}form{padding:18px}.intro h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Fix<span>Home</span></a>
+  <div class="langs">
+    <button type="button" class="lang" data-lang="en" onclick="setLanguage('en')">English</button>
+    <button type="button" class="lang" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+    <button type="button" class="lang" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1 data-i18n="title">Register as a Technician</h1>
+    <p data-i18n="subtitle">Join the FixHome team across all Emirates of the UAE. Registration is reviewed personally, and submitting this form does not guarantee approval.</p>
+  </div>
+
+  <form id="registrationForm">
+    <div class="grid">
+      <div class="field">
+        <label for="fullName" data-i18n="fullName">Full name *</label>
+        <input id="fullName" name="fullName" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="whatsapp" data-i18n="whatsapp">WhatsApp number *</label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+971..." required>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="emirate" data-i18n="emirate">Emirate *</label>
+        <select id="emirate" name="emirate" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="Abu Dhabi" data-i18n="abuDhabi">Abu Dhabi</option>
+          <option value="Dubai" data-i18n="dubai">Dubai</option>
+          <option value="Sharjah" data-i18n="sharjah">Sharjah</option>
+          <option value="Ajman" data-i18n="ajman">Ajman</option>
+          <option value="Umm Al Quwain" data-i18n="ummAlQuwain">Umm Al Quwain</option>
+          <option value="Ras Al Khaimah" data-i18n="rasAlKhaimah">Ras Al Khaimah</option>
+          <option value="Fujairah" data-i18n="fujairah">Fujairah</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="areas" data-i18n="areas">Areas you cover *</label>
+        <input id="areas" name="areas" data-i18n-placeholder="areasPlaceholder" placeholder="Areas or neighborhoods" required>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="service" data-i18n="service">Main service *</label>
+        <select id="service" name="service" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="AC & Refrigeration" data-i18n="ac">AC &amp; Refrigeration</option>
+          <option value="Electrical" data-i18n="electrical">Electrical</option>
+          <option value="Plumbing" data-i18n="plumbing">Plumbing</option>
+          <option value="General Maintenance" data-i18n="general">General Maintenance</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="experience" data-i18n="experience">Years of experience *</label>
+        <select id="experience" name="experience" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="Less than 1 year" data-i18n="exp1">Less than 1 year</option>
+          <option value="1-3 years" data-i18n="exp2">1–3 years</option>
+          <option value="3-5 years" data-i18n="exp3">3–5 years</option>
+          <option value="5-10 years" data-i18n="exp4">5–10 years</option>
+          <option value="More than 10 years" data-i18n="exp5">More than 10 years</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="specialties" data-i18n="specialties">Your specialties</label>
+      <input id="specialties" name="specialties" data-i18n-placeholder="specialtiesPlaceholder" placeholder="Example: split AC, water heaters, leak repair">
+    </div>
+
+    <div class="field">
+      <span class="group-label" data-i18n="languages">Languages you speak</span>
+      <div class="checks">
+        <label class="check"><input type="checkbox" name="languages" value="Arabic"><span data-i18n="arabic">Arabic</span></label>
+        <label class="check"><input type="checkbox" name="languages" value="English"><span data-i18n="english">English</span></label>
+        <label class="check"><input type="checkbox" name="languages" value="Urdu"><span data-i18n="urdu">Urdu</span></label>
+        <label class="check"><input type="checkbox" name="languages" value="Hindi"><span data-i18n="hindi">Hindi</span></label>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="transport" data-i18n="transport">Transport *</label>
+        <select id="transport" name="transport" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="Own car" data-i18n="ownCar">Own car</option>
+          <option value="Motorcycle" data-i18n="motorcycle">Motorcycle</option>
+          <option value="Company transport" data-i18n="companyTransport">Company transport</option>
+          <option value="No transport" data-i18n="noTransport">No transport</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tools" data-i18n="tools">Do you have your own tools? *</label>
+        <select id="tools" name="tools" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="Full tools" data-i18n="fullTools">Yes, full tools</option>
+          <option value="Basic tools" data-i18n="basicTools">Basic tools only</option>
+          <option value="No tools" data-i18n="noTools">No</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="availability" data-i18n="availability">Availability *</label>
+        <select id="availability" name="availability" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="Full-time" data-i18n="fullTime">Full-time</option>
+          <option value="Part-time" data-i18n="partTime">Part-time</option>
+          <option value="Evenings and weekends" data-i18n="evenings">Evenings and weekends</option>
+          <option value="Emergencies too" data-i18n="emergencies">Emergencies too</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="workStatus" data-i18n="workStatus">Current work status *</label>
+        <select id="workStatus" name="workStatus" required>
+          <option value="" data-i18n="choose">Choose</option>
+          <option value="Independent" data-i18n="independent">Independent</option>
+          <option value="Company employee" data-i18n="employee">Company employee</option>
+          <option value="Looking for work" data-i18n="looking">Looking for work</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="notes" data-i18n="notes">Anything else we should know?</label>
+      <textarea id="notes" name="notes"></textarea>
+    </div>
+
+    <div class="note" data-i18n="photosNote">After sending, please attach photos of your previous work in the same WhatsApp chat. Do not send ID copies at this stage.</div>
+
+    <div class="field">
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        <span data-i18n="consent">I agree to be contacted about my application, and I understand that registration does not mean approval.</span>
+      </label>
+    </div>
+
+    <button class="submit" type="submit" data-i18n="submit">Send registration via WhatsApp</button>
+  </form>
+
+  <a class="back" href="index.html" data-i18n="back">Back to FixHome</a>
+</main>
+
+<script>
+const translations = {
+  en: {
+    title:'Register as a Technician',
+    subtitle:'Join the FixHome team across all Emirates of the UAE. Registration is reviewed personally, and submitting this form does not guarantee approval.',
+    fullName:'Full name *', whatsapp:'WhatsApp number *', emirate:'Emirate *', choose:'Choose',
+    abuDhabi:'Abu Dhabi', dubai:'Dubai', sharjah:'Sharjah', ajman:'Ajman', ummAlQuwain:'Umm Al Quwain', rasAlKhaimah:'Ras Al Khaimah', fujairah:'Fujairah',
+    areas:'Areas you cover *', areasPlaceholder:'Areas or neighborhoods',
+    service:'Main service *', ac:'AC & Refrigeration', electrical:'Electrical', plumbing:'Plumbing', general:'General Maintenance',
+    experience:'Years of experience *', exp1:'Less than 1 year', exp2:'1–3 years', exp3:'3–5 years', exp4:'5–10 years', exp5:'More than 10 years',
+    specialties:'Your specialties', specialtiesPlaceholder:'Example: split AC, water heaters, leak repair',
+    languages:'Languages you speak', arabic:'Arabic', english:'English', urdu:'Urdu', hindi:'Hindi',
+    transport:'Transport *', ownCar:'Own car', motorcycle:'Motorcycle', companyTransport:'Company transport', noTransport:'No transport',
+    tools:'Do you have your own tools? *', fullTools:'Yes, full tools', basicTools:'Basic tools only', noTools:'No',
+    availability:'Availability *', fullTime:'Full-time', partTime:'Part-time', evenings:'Evenings and weekends', emergencies:'Emergencies too',
+    workStatus:'Current work status *', independent:'Independent', employee:'Company employee', looking:'Looking for work',
+    notes:'Anything else we should know?',
+    photosNote:'After sending, please attach photos of your previous work in the same WhatsApp chat. Do not send ID copies at this stage.',
+    consent:'I agree to be contacted about my application, and I understand that registration does not mean approval.',
+    submit:'Send registration via WhatsApp', back:'Back to FixHome'
+  },
+  ar: {
+    title:'سجّل كفني',
+    subtitle:'انضم إلى فريق FixHome في جميع إمارات دولة الإمارات. تتم مراجعة التسجيل شخصيًا، وإرسال النموذج لا يعني الاعتماد.',
+    fullName:'الاسم الكامل *', whatsapp:'رقم الواتساب *', emirate:'الإمارة *', choose:'اختر',
+    abuDhabi:'أبوظبي', dubai:'دبي', sharjah:'الشارقة', ajman:'عجمان', ummAlQuwain:'أم القيوين', rasAlKhaimah:'رأس الخيمة', fujairah:'الفجيرة',
+    areas:'المناطق التي تغطيها *', areasPlaceholder:'المناطق أو الأحياء',
+    service:'الخدمة الرئيسية *', ac:'تكييف وتبريد', electrical:'كهرباء', plumbing:'سباكة', general:'صيانة عامة',
+    experience:'سنوات الخبرة *', exp1:'أقل من سنة', exp2:'1–3 سنوات', exp3:'3–5 سنوات', exp4:'5–10 سنوات', exp5:'أكثر من 10 سنوات',
+    specialties:'تخصصاتك الدقيقة', specialtiesPlaceholder:'مثال: تكييف سبليت، سخانات مياه، إصلاح تسربات',
+    languages:'اللغات التي تتحدثها', arabic:'العربية', english:'الإنجليزية', urdu:'الأوردية', hindi:'الهندية',
+    transport:'وسيلة النقل *', ownCar:'سيارة خاصة', motorcycle:'دراجة نارية', companyTransport:'نقل الشركة', noTransport:'لا توجد وسيلة نقل',
+    tools:'هل لديك أدواتك الخاصة؟ *', fullTools:'نعم، أدوات كاملة', basicTools:'أدوات أساسية فقط', noTools:'لا',
+    availability:'أوقات التوفر *', fullTime:'دوام كامل', partTime:'دوام جزئي', evenings:'مساءً وفي عطلة نهاية الأسبوع', emergencies:'الطوارئ أيضًا',
+    workStatus:'وضع العمل الحالي *', independent:'مستقل', employee:'موظف في شركة', looking:'أبحث عن عمل',
+    notes:'هل يوجد شيء آخر يجب أن نعرفه؟',
+    photosNote:'بعد الإرسال، أرفق صور أعمالك السابقة في محادثة الواتساب نفسها. لا ترسل نسخ الهوية في هذه المرحلة.',
+    consent:'أوافق على التواصل معي بخصوص طلبي، وأفهم أن التسجيل لا يعني الاعتماد.',
+    submit:'إرسال التسجيل عبر واتساب', back:'العودة إلى FixHome'
+  },
+  ur: {
+    title:'ٹیکنیشن کے طور پر رجسٹر کریں',
+    subtitle:'متحدہ عرب امارات کی تمام امارتوں میں FixHome ٹیم کا حصہ بنیں۔ ہر درخواست کا ذاتی طور پر جائزہ لیا جاتا ہے، اور فارم بھیجنے کا مطلب منظوری نہیں ہے۔',
+    fullName:'پورا نام *', whatsapp:'واٹس ایپ نمبر *', emirate:'امارت *', choose:'منتخب کریں',
+    abuDhabi:'ابوظہبی', dubai:'دبئی', sharjah:'شارجہ', ajman:'عجمان', ummAlQuwain:'ام القیوین', rasAlKhaimah:'راس الخیمہ', fujairah:'فجیرہ',
+    areas:'آپ کن علاقوں میں کام کرتے ہیں؟ *', areasPlaceholder:'علاقے یا محلے',
+    service:'اہم سروس *', ac:'ایئر کنڈیشننگ اور ریفریجریشن', electrical:'بجلی', plumbing:'پلمبنگ', general:'عام دیکھ بھال',
+    experience:'تجربے کے سال *', exp1:'ایک سال سے کم', exp2:'1–3 سال', exp3:'3–5 سال', exp4:'5–10 سال', exp5:'10 سال سے زیادہ',
+    specialties:'آپ کی خصوصی مہارتیں', specialtiesPlaceholder:'مثال: اسپلٹ اے سی، واٹر ہیٹر، رساؤ کی مرمت',
+    languages:'آپ کون سی زبانیں بولتے ہیں؟', arabic:'عربی', english:'انگریزی', urdu:'اردو', hindi:'ہندی',
+    transport:'نقل و حمل *', ownCar:'اپنی گاڑی', motorcycle:'موٹر سائیکل', companyTransport:'کمپنی کی گاڑی', noTransport:'کوئی گاڑی نہیں',
+    tools:'کیا آپ کے پاس اپنے اوزار ہیں؟ *', fullTools:'جی ہاں، مکمل اوزار', basicTools:'صرف بنیادی اوزار', noTools:'نہیں',
+    availability:'دستیابی *', fullTime:'فل ٹائم', partTime:'پارٹ ٹائم', evenings:'شام اور ویک اینڈ', emergencies:'ایمرجنسی بھی',
+    workStatus:'موجودہ کام کی صورتحال *', independent:'خود مختار', employee:'کمپنی کا ملازم', looking:'کام تلاش کر رہا ہوں',
+    notes:'کیا کوئی اور بات ہے جو ہمیں معلوم ہونی چاہیے؟',
+    photosNote:'بھیجنے کے بعد، اسی واٹس ایپ چیٹ میں اپنے پچھلے کام کی تصاویر بھیجیں۔ اس مرحلے پر شناختی کارڈ کی کاپی نہ بھیجیں۔',
+    consent:'میں اپنی درخواست کے بارے میں رابطے پر متفق ہوں، اور سمجھتا ہوں کہ رجسٹریشن کا مطلب منظوری نہیں ہے۔',
+    submit:'واٹس ایپ کے ذریعے رجسٹریشن بھیجیں', back:'FixHome پر واپس جائیں'
+  }
+};
+
+let currentLanguage = 'en';
+
+function setLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  currentLanguage = lang;
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (words[key]) el.textContent = words[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (words[key]) el.placeholder = words[key];
+  });
+  document.querySelectorAll('.lang').forEach(button =>
+    button.classList.toggle('active', button.dataset.lang === lang));
+  try { localStorage.setItem('fixhome-lang', lang); } catch (e) {}
+}
+
+const params = new URLSearchParams(window.location.search);
+let savedLanguage = params.get('lang') || 'en';
+try { savedLanguage = params.get('lang') || localStorage.getItem('fixhome-lang') || 'en'; } catch (e) {}
+setLanguage(savedLanguage);
+
+document.getElementById('registrationForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  const languages = data.getAll('languages').join(', ') || '-';
+  const lines = [
+    'طلب تسجيل فني جديد — FixHome',
+    'الاسم: ' + data.get('fullName'),
+    'واتساب: ' + data.get('whatsapp'),
+    'الإمارة: ' + data.get('emirate'),
+    'المناطق: ' + data.get('areas'),
+    'الخدمة الرئيسية: ' + data.get('service'),
+    'التخصصات: ' + (data.get('specialties') || '-'),
+    'سنوات الخبرة: ' + data.get('experience'),
+    'اللغات: ' + languages,
+    'وسيلة النقل: ' + data.get('transport'),
+    'الأدوات: ' + data.get('tools'),
+    'التوفر: ' + data.get('availability'),
+    'وضع العمل: ' + data.get('workStatus'),
+    'ملاحظات: ' + (data.get('notes') || '-'),
+    'لغة النموذج: ' + currentLanguage,
+    '',
+    'سأرفق صور أعمالي السابقة في هذه المحادثة.'
+  ];
+  window.open('https://wa.me/971528433991?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+});
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/fixhome-app/service-worker.js");
+}
+</script>
+</body>
+</html>

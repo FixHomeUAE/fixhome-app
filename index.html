@@ -175,7 +175,8 @@ function setLanguage(lang) {
   document.getElementById('bottomOrder').href =
     'https://wa.me/971528433991?text=' + encodeURIComponent(words.orderMessage);
   document.getElementById('bottomTech').href =
-    'https://wa.me/971528433991?text=' + encodeURIComponent(words.techMessage);
+    'technician-registration.html?lang=' + lang;
+  document.getElementById('bottomTech').removeAttribute('target');
   document.querySelectorAll('.lang').forEach(button =>
     button.classList.toggle('active', button.dataset.lang === lang));
   try { localStorage.setItem('fixhome-lang', lang); } catch (e) {}
