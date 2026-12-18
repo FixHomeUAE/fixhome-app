@@ -1,4 +1,4 @@
-const CACHE_NAME = "fixhome-v16";
+const CACHE_NAME = "fixhome-v17";
 
 const FILES_TO_CACHE = [
   "/fixhome-app/",
@@ -36,6 +36,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (new URL(event.request.url).pathname.endsWith("/version.json")) {
+    // Update check: always network, never serve a stale cached version.
+    event.respondWith(fetch(event.request));
+    return;
+  }
   const isPage = event.request.mode === "navigate" ||
     event.request.destination === "document" ||
     new URL(event.request.url).pathname.endsWith(".html");

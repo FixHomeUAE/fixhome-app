@@ -64,6 +64,13 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 .tech-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .tech-actions a{text-decoration:none;color:white;font-weight:bold;padding:14px;border-radius:10px}
 .tech-actions .wa{background:#168c53}.tech-actions .upd{background:#ff8b25}
+.update-banner{background:#fff3e6;border-bottom:2px solid #ff8b25;padding:14px 6%;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.update-banner strong{color:#102f59;font-size:17px}
+.update-banner .update-text{color:#52677f;margin-top:3px;line-height:1.5}
+.update-actions{display:flex;gap:10px;flex-wrap:wrap}
+.update-actions a,.update-actions button{border:0;border-radius:9px;padding:12px 20px;font-weight:bold;font-size:15px;cursor:pointer;text-decoration:none}
+.update-now{background:#ff8b25;color:white}
+.update-later{background:#e7edf5;color:#17365d}
 </style>
 </head>
 <body>
@@ -75,6 +82,14 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
     <button class="lang" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
   </div>
 </header>
+
+<div class="update-banner" id="updateBanner" role="alert" style="display:none">
+  <div><strong id="updateTitle"></strong><div class="update-text" id="updateText"></div></div>
+  <div class="update-actions">
+    <a class="update-now" id="updateNow" href="https://fixhomeuae.github.io/fixhome-app/download.html" target="_blank" rel="noopener"></a>
+    <button class="update-later" id="updateLater" type="button" onclick="dismissUpdate()"></button>
+  </div>
+</div>
 
 <div class="account-bar" id="accountBar">
   <span id="accountBarText"></span>
@@ -210,6 +225,7 @@ const translations = {
     techNote:'Your application is under review. If shortlisted, we will invite you to a short interview. After approval, job requests matching your trade and area will be sent to you on WhatsApp.',
     techWhatsapp:'Contact FixHome on WhatsApp', techUpdate:'Update my registration details',
     lblTrade:'Trade', lblEmirate:'Emirate', lblAreas:'Areas', lblAvailability:'Availability', lblName:'Name', lblArea:'Area',
+    updateTitle:'A new FixHome update is available', updateText:'Update the app to get the latest features and fixes.', updateNow:'Update now', updateLater:'Later',
     techMessage: 'Hello FixHome, I would like to register as a technician. My service is: ... My area is: ...'
   },
   ar: {
@@ -246,6 +262,7 @@ const translations = {
     techNote:'طلبك قيد المراجعة، وسندعوك إلى مقابلة قصيرة إذا تم اختيارك. بعد الاعتماد، ستصلك طلبات الشغل المناسبة لتخصصك ومنطقتك عبر واتساب.',
     techWhatsapp:'تواصل مع FixHome واتساب', techUpdate:'تحديث بيانات تسجيلي',
     lblTrade:'التخصص', lblEmirate:'الإمارة', lblAreas:'المناطق', lblAvailability:'التوفر', lblName:'الاسم', lblArea:'المنطقة',
+    updateTitle:'يوجد تحديث جديد لتطبيق FixHome', updateText:'حدّث التطبيق لتحصل على أحدث المزايا والإصلاحات.', updateNow:'حدّث الآن', updateLater:'لاحقًا',
     techMessage: 'مرحبًا FixHome، أريد التسجيل كفني. خدمتي: ... منطقتي: ...'
   },
   ur: {
@@ -282,12 +299,55 @@ const translations = {
     techNote:'آپ کی درخواست زیرِ جائزہ ہے۔ اگر آپ منتخب ہوئے تو ہم آپ کو ایک مختصر انٹرویو کی دعوت دیں گے۔ منظوری کے بعد آپ کے ہنر اور علاقے کے مطابق کام واٹس ایپ پر بھیجے جائیں گے۔',
     techWhatsapp:'FixHome سے واٹس ایپ پر رابطہ کریں', techUpdate:'میری رجسٹریشن کی تفصیلات اپ ڈیٹ کریں',
     lblTrade:'ہنر', lblEmirate:'امارت', lblAreas:'علاقے', lblAvailability:'دستیابی', lblName:'نام', lblArea:'علاقہ',
+    updateTitle:'FixHome ایپ کا نیا اپ ڈیٹ دستیاب ہے', updateText:'تازہ ترین خصوصیات اور اصلاحات کے لیے ایپ اپ ڈیٹ کریں۔', updateNow:'ابھی اپ ڈیٹ کریں', updateLater:'بعد میں',
     techMessage: 'السلام علیکم FixHome، مجھے ٹیکنیشن کے طور پر رجسٹر کرنا ہے۔ میری سروس: ... میرا علاقہ: ...'
   }
 };
 
 const ACCOUNT_KEY='fixhome-account';
 let currentLang='en';
+
+const APP_VERSION_CODE = 5;
+let pendingUpdate = null;
+function renderUpdateBanner(){
+  const banner = document.getElementById('updateBanner');
+  if (!banner) return;
+  let dismissed = null;
+  try { dismissed = sessionStorage.getItem('fixhome-update-dismissed'); } catch (e) {}
+  if (pendingUpdate && dismissed !== String(pendingUpdate.versionCode)) {
+    document.getElementById('updateNow').href = pendingUpdate.downloadUrl;
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+}
+function dismissUpdate(){
+  if (pendingUpdate) {
+    try { sessionStorage.setItem('fixhome-update-dismissed', String(pendingUpdate.versionCode)); } catch (e) {}
+  }
+  renderUpdateBanner();
+}
+async function checkForUpdate(){
+  try {
+    const controller = ('AbortController' in window) ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+    const response = await fetch('https://fixhomeuae.github.io/fixhome-app/version.json?t=' + Date.now(),
+      { cache: 'no-store', signal: controller ? controller.signal : undefined });
+    if (timer) clearTimeout(timer);
+    if (!response.ok) return;
+    const data = await response.json();
+    const remoteCode = Number(data && data.versionCode);
+    if (Number.isFinite(remoteCode) && remoteCode > APP_VERSION_CODE) {
+      const url = (typeof data.downloadUrl === 'string' &&
+        data.downloadUrl.startsWith('https://fixhomeuae.github.io/'))
+        ? data.downloadUrl
+        : 'https://fixhomeuae.github.io/fixhome-app/download.html';
+      pendingUpdate = { versionCode: remoteCode, downloadUrl: url };
+      renderUpdateBanner();
+    }
+  } catch (e) { /* Offline or unreachable: stay silent, app keeps working. */ }
+}
+
 function getAccount(){try{const a=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null');return (a&&(a.role==='customer'||a.role==='technician'))?a:null;}catch(e){return null;}}
 function saveAccount(a){try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(a));}catch(e){}}
 function toggleCustomerForm(show){document.getElementById('customerForm').style.display=show?'block':'none';}
@@ -348,7 +408,7 @@ function setLanguage(lang) {
   const words = translations[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
-  ['title','subtitle','visitInfo','installBtn','installHint','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech','createCustomerBtn','customerFormTitle','custNameLabel','custWhatsappLabel','custEmirateLabel','custAreaLabel','custChoose','custSubmit','custCancel','techStatus','techNote','techWhatsapp','techUpdate']
+  ['title','subtitle','visitInfo','installBtn','installHint','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech','createCustomerBtn','customerFormTitle','custNameLabel','custWhatsappLabel','custEmirateLabel','custAreaLabel','custChoose','custSubmit','custCancel','techStatus','techNote','techWhatsapp','techUpdate','updateTitle','updateText','updateNow','updateLater']
     .forEach(id => { const el=document.getElementById(id); if(el&&words[id]) el.textContent = words[id]; });
   document.getElementById('createCustomerBtn').textContent = words.createCustomerAccount;
   document.getElementById('barLogoutBtn').textContent = words.logout;
@@ -360,11 +420,13 @@ function setLanguage(lang) {
     button.classList.toggle('active', button.dataset.lang === lang));
   try { localStorage.setItem('fixhome-lang', lang); } catch (e) {}
   renderAccount();
+  renderUpdateBanner();
 }
 
 let savedLanguage = 'en';
 try { savedLanguage = localStorage.getItem('fixhome-lang') || 'en'; } catch (e) {}
 setLanguage(savedLanguage);
+checkForUpdate();
 </script>
 
 <script>
