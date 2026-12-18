@@ -3,6 +3,11 @@
 <head>
 <link rel="manifest" href="/fixhome-app/manifest.json">
 <link rel="icon" href="/fixhome-app/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/fixhome-app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FixHome">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102f59">
@@ -38,6 +43,8 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 .bottom-bar a{flex:1;text-align:center;text-decoration:none;color:white;font-weight:bold;padding:15px 8px;border-radius:10px;font-size:16px}
 .bottom-order{background:#168c53}
 .bottom-tech{background:#ff8b25}
+.install-btn{display:none;background:#102f59;color:white;border:0;padding:13px 24px;border-radius:9px;font-weight:bold;margin-top:14px;font-size:16px}
+.install-hint{color:#52677f;font-size:15px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -55,6 +62,8 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
     <h1 id="title">Your Home. Our Care.</h1>
     <p id="subtitle">Reliable home maintenance services across all Emirates of the UAE.</p>
     <p class="visit-info" id="visitInfo">Visit & inspection: AED 50, deducted from the repair. Daily 8 AM–10 PM.</p>
+    <br><button class="install-btn" id="installBtn" type="button">Install FixHome App</button>
+    <p class="install-hint" id="installHint"></p>
     <a class="primary" id="request" href="https://sites.google.com/view/fixhome-uae" target="_blank" rel="noopener">Request a Service</a>
   </div>
 
@@ -108,6 +117,8 @@ const translations = {
     title: 'Your Home. Our Care.',
     subtitle: 'Reliable home maintenance services across all Emirates of the UAE.',
     visitInfo: 'Visit & inspection: AED 50, deducted from the repair. Daily 8 AM–10 PM.',
+    installBtn: 'Install FixHome App',
+    installHint: 'On iPhone: tap Share, then Add to Home Screen.',
     p1: 'From AED 149', p2: 'From AED 129', p3: 'From AED 129', p4: 'From AED 99',
     request: 'Request a Service',
     servicesTitle: 'Our Services',
@@ -132,6 +143,8 @@ const translations = {
     title: 'منزلك مسؤوليتنا',
     subtitle: 'خدمات صيانة منزلية موثوقة في جميع إمارات دولة الإمارات.',
     visitInfo: 'رسوم الزيارة والكشف: 50 درهمًا، تُخصم من قيمة الإصلاح. يوميًا 8 صباحًا إلى 10 مساءً.',
+    installBtn: 'ثبّت تطبيق FixHome',
+    installHint: 'على آيفون: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.',
     p1: 'يبدأ من 149 درهمًا', p2: 'يبدأ من 129 درهمًا', p3: 'يبدأ من 129 درهمًا', p4: 'يبدأ من 99 درهمًا',
     request: 'اطلب خدمة الآن',
     servicesTitle: 'خدماتنا',
@@ -156,6 +169,8 @@ const translations = {
     title: 'آپ کا گھر، ہماری ذمہ داری۔',
     subtitle: 'متحدہ عرب امارات کی تمام امارتوں میں قابلِ اعتماد گھریلو مرمت کی خدمات۔',
     visitInfo: 'وزٹ اور معائنہ: 50 درہم، مرمت کی قیمت سے منہا ہوگا۔ روزانہ صبح 8 سے رات 10 بجے۔',
+    installBtn: 'FixHome ایپ انسٹال کریں',
+    installHint: 'آئی فون پر: شیئر دبائیں، پھر ہوم اسکرین میں شامل کریں۔',
     p1: '149 درہم سے شروع', p2: '129 درہم سے شروع', p3: '129 درہم سے شروع', p4: '99 درہم سے شروع',
     request: 'ابھی سروس کی درخواست کریں',
     servicesTitle: 'ہماری خدمات',
@@ -183,7 +198,7 @@ function setLanguage(lang) {
   const words = translations[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
-  ['title','subtitle','visitInfo','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech']
+  ['title','subtitle','visitInfo','installBtn','installHint','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech']
     .forEach(id => document.getElementById(id).textContent = words[id]);
   document.getElementById('bottomOrder').href =
     'https://wa.me/971528433991?text=' + encodeURIComponent(words.orderMessage);
@@ -201,6 +216,19 @@ setLanguage(savedLanguage);
 </script>
 
 <script>
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  document.getElementById("installBtn").style.display = "inline-block";
+});
+document.getElementById("installBtn").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  document.getElementById("installBtn").style.display = "none";
+});
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/fixhome-app/service-worker.js");
 }
