@@ -42,7 +42,9 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 .bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffffff;border-top:1px solid #dbe4f0;box-shadow:0 -3px 14px #17365d1f}
 .bottom-bar a{flex:1;text-align:center;text-decoration:none;color:white;font-weight:bold;padding:15px 8px;border-radius:10px;font-size:16px}
 .bottom-order{background:#168c53}
-.bottom-tech{background:#ff8b25}
+.side-tech{flex:0 0 auto;font-size:13px;font-weight:normal;color:#52677f;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
+.account-actions{display:flex;align-items:center;gap:14px;flex:1;justify-content:flex-end}
+#createCustomerBtn{flex:1;max-width:520px;background:#ff8b25;color:white;padding:16px 24px;font-size:18px;border-radius:12px;box-shadow:0 3px 10px #ff8b2540}
 .install-btn{display:none;background:#102f59;color:white;border:0;padding:13px 24px;border-radius:9px;font-weight:bold;margin-top:14px;font-size:16px}
 .install-hint{display:none;color:#52677f;font-size:15px;margin-top:12px}
 .account-bar{display:none;background:#fff;border-bottom:1px solid #dbe4f0;padding:12px 6%;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold}
@@ -76,8 +78,9 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 
 <div class="account-bar" id="accountBar">
   <span id="accountBarText"></span>
-  <span>
-    <button class="btn-navy" id="createCustomerBtn" type="button" onclick="toggleCustomerForm(true)"></button>
+  <span class="account-actions">
+    <button id="createCustomerBtn" type="button" onclick="toggleCustomerForm(true)"></button>
+    <a class="side-tech" id="bottomTech" href="technician-registration.html">Register as a technician</a>
     <button class="logout-btn" id="barLogoutBtn" type="button" onclick="logoutAccount()" style="display:none"></button>
   </span>
 </div>
@@ -169,7 +172,6 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 
 <div class="bottom-bar" id="bottomBar">
   <a class="bottom-order" id="bottomOrder" href="https://wa.me/971528433991" target="_blank" rel="noopener">Order maintenance on WhatsApp</a>
-  <a class="bottom-tech" id="bottomTech" href="https://wa.me/971528433991" target="_blank" rel="noopener">Register as a technician</a>
 </div>
 
 <script>
@@ -204,8 +206,8 @@ const translations = {
     custSubmit:'Create account', custCancel:'Cancel',
     whatsappError:'Please enter a valid WhatsApp number (digits only, at least 9 digits, optional + at the start).',
     logoutConfirm:'Log out of this account on this device?',
-    techGreeting:'Hello', techStatus:'Technician account — pending review',
-    techNote:'Your registration is being reviewed personally. After approval, job requests matching your trade and area will be sent to you on WhatsApp.',
+    techGreeting:'Hello', techStatus:'Technician account — application under review',
+    techNote:'Your application is under review. If shortlisted, we will invite you to a short interview. After approval, job requests matching your trade and area will be sent to you on WhatsApp.',
     techWhatsapp:'Contact FixHome on WhatsApp', techUpdate:'Update my registration details',
     lblTrade:'Trade', lblEmirate:'Emirate', lblAreas:'Areas', lblAvailability:'Availability', lblName:'Name', lblArea:'Area',
     techMessage: 'Hello FixHome, I would like to register as a technician. My service is: ... My area is: ...'
@@ -240,8 +242,8 @@ const translations = {
     custSubmit:'إنشاء الحساب', custCancel:'إلغاء',
     whatsappError:'من فضلك أدخل رقم واتساب صحيحًا (أرقام فقط، 9 أرقام على الأقل، ويمكن أن يبدأ بـ +).',
     logoutConfirm:'تسجيل الخروج من هذا الحساب على هذا الجهاز؟',
-    techGreeting:'مرحبًا', techStatus:'حساب فني — قيد المراجعة',
-    techNote:'تسجيلك تتم مراجعته شخصيًا. بعد الاعتماد، ستصلك طلبات الشغل المناسبة لتخصصك ومنطقتك عبر واتساب.',
+    techGreeting:'مرحبًا', techStatus:'حساب فني — طلبك قيد المراجعة',
+    techNote:'طلبك قيد المراجعة، وسندعوك إلى مقابلة قصيرة إذا تم اختيارك. بعد الاعتماد، ستصلك طلبات الشغل المناسبة لتخصصك ومنطقتك عبر واتساب.',
     techWhatsapp:'تواصل مع FixHome واتساب', techUpdate:'تحديث بيانات تسجيلي',
     lblTrade:'التخصص', lblEmirate:'الإمارة', lblAreas:'المناطق', lblAvailability:'التوفر', lblName:'الاسم', lblArea:'المنطقة',
     techMessage: 'مرحبًا FixHome، أريد التسجيل كفني. خدمتي: ... منطقتي: ...'
@@ -276,8 +278,8 @@ const translations = {
     custSubmit:'اکاؤنٹ بنائیں', custCancel:'منسوخ کریں',
     whatsappError:'براہ کرم درست واٹس ایپ نمبر درج کریں (صرف ہندسے، کم از کم 9 ہندسے، شروع میں + ہو سکتا ہے)۔',
     logoutConfirm:'اس ڈیوائس پر اس اکاؤنٹ سے لاگ آؤٹ کریں؟',
-    techGreeting:'السلام علیکم', techStatus:'ٹیکنیشن اکاؤنٹ — زیرِ جائزہ',
-    techNote:'آپ کی رجسٹریشن کا ذاتی طور پر جائزہ لیا جا رہا ہے۔ منظوری کے بعد آپ کے ہنر اور علاقے کے مطابق کام واٹس ایپ پر بھیجے جائیں گے۔',
+    techGreeting:'السلام علیکم', techStatus:'ٹیکنیشن اکاؤنٹ — درخواست زیرِ جائزہ',
+    techNote:'آپ کی درخواست زیرِ جائزہ ہے۔ اگر آپ منتخب ہوئے تو ہم آپ کو ایک مختصر انٹرویو کی دعوت دیں گے۔ منظوری کے بعد آپ کے ہنر اور علاقے کے مطابق کام واٹس ایپ پر بھیجے جائیں گے۔',
     techWhatsapp:'FixHome سے واٹس ایپ پر رابطہ کریں', techUpdate:'میری رجسٹریشن کی تفصیلات اپ ڈیٹ کریں',
     lblTrade:'ہنر', lblEmirate:'امارت', lblAreas:'علاقے', lblAvailability:'دستیابی', lblName:'نام', lblArea:'علاقہ',
     techMessage: 'السلام علیکم FixHome، مجھے ٹیکنیشن کے طور پر رجسٹر کرنا ہے۔ میری سروس: ... میرا علاقہ: ...'
@@ -312,7 +314,7 @@ function renderAccount(){
   document.getElementById('bottomBar').style.display=isTech?'none':'flex';
   document.getElementById('techHome').style.display=isTech?'block':'none';
   document.body.style.paddingBottom=isTech?'24px':'88px';
-  document.getElementById('bottomTech').style.display=isCust?'none':'block';
+  document.getElementById('bottomTech').style.display=isCust?'none':'inline-block';
   const bar=document.getElementById('accountBar');
   bar.style.display=isTech?'none':'flex';
   document.getElementById('createCustomerBtn').style.display=acc?'none':'inline-block';
