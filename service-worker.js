@@ -1,9 +1,10 @@
-const CACHE_NAME = "fixhome-v1";
+const CACHE_NAME = "fixhome-v2";
 
 const FILES_TO_CACHE = [
   "/fixhome-app/",
   "/fixhome-app/index.html",
-  "/fixhome-app/manifest.json"
+  "/fixhome-app/manifest.json",
+  "/fixhome-app/icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
