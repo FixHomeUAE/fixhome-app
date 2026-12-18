@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="/fixhome-app/manifest.json">
+<link rel="icon" href="/fixhome-app/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/fixhome-app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FixHome">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f59">
+<meta name="description" content="Download the FixHome app for Android, or add FixHome to your iPhone Home Screen.">
+<title>FixHome | Download the App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17365d}
+header{background:#102f59;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:30px;font-weight:bold}
+.logo span{color:#ff8b25}
+button,a{cursor:pointer}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.lang{background:transparent;color:white;border:1px solid #ffffff88;border-radius:8px;padding:9px 14px;font-weight:bold}
+.lang.active{background:#ff8b25;border-color:#ff8b25}
+.hero{text-align:center;padding:50px 18px 10px}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{font-size:18px;color:#52677f;margin:0 auto;max-width:640px;line-height:1.6}
+.detected{display:inline-block;background:#eaf3ff;border:1px solid #c7dcf5;color:#102f59;font-weight:bold;border-radius:999px;padding:9px 18px;margin-top:18px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:26px 16px 4px}
+.tab{background:white;color:#102f59;border:2px solid #dbe4f0;border-radius:12px;padding:14px 30px;font-weight:bold;font-size:17px}
+.tab.active{background:#102f59;border-color:#102f59;color:white}
+.show-both{display:block;margin:12px auto 0;background:none;border:0;color:#52677f;font-weight:bold;text-decoration:underline;font-size:15px}
+.panels{max-width:920px;margin:0 auto;padding:22px 16px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.panel{display:none;background:white;border-radius:16px;padding:30px 26px;box-shadow:0 3px 14px #17365d14;text-align:center}
+.panel.visible{display:block}
+.panel .emoji{font-size:48px}
+.panel h2{font-size:25px;margin:12px 0 8px}
+.panel p{color:#52677f;line-height:1.7;margin:0 0 6px}
+.download-btn{display:block;background:#ff8b25;color:white;text-decoration:none;padding:16px 20px;border-radius:10px;font-weight:bold;font-size:18px;margin:18px 0 6px}
+.iphone-btn{background:#102f59}
+.steps{text-align:start;line-height:1.9;color:#17365d;margin:16px 0 4px;padding-inline-start:24px}
+.note{font-size:14px;color:#65758a}
+.home-link{display:block;text-align:center;margin:18px auto 34px;color:#102f59;font-weight:bold}
+footer{background:#102f59;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Fix<span>Home</span></div>
+  <div class="langs">
+    <button class="lang" data-lang="en" onclick="setLanguage('en')">English</button>
+    <button class="lang" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
+    <button class="lang" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1 id="heading">Download the FixHome App</h1>
+  <p id="subtitle">Choose your phone type and we will show you the right way.</p>
+  <div class="detected" id="detected"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab" id="tabAndroid" type="button" onclick="showPanel('android')"></button>
+  <button class="tab" id="tabIphone" type="button" onclick="showPanel('iphone')"></button>
+</div>
+<button class="show-both" id="showBoth" type="button" onclick="showPanel('both')"></button>
+
+<div class="panels">
+  <div class="panel" id="panelAndroid">
+    <div class="emoji">🤖</div>
+    <h2 id="androidTitle"></h2>
+    <p id="androidDesc"></p>
+    <a class="download-btn" id="androidButton" href="https://fixhomeuae.github.io/fixhome-app/FixHome.apk" download></a>
+    <ol class="steps">
+      <li id="androidStep1"></li>
+      <li id="androidStep2"></li>
+      <li id="androidStep3"></li>
+      <li id="androidStep4"></li>
+    </ol>
+    <p class="note" id="androidNote"></p>
+  </div>
+
+  <div class="panel" id="panelIphone">
+    <div class="emoji">🍎</div>
+    <h2 id="iphoneTitle"></h2>
+    <p id="iphoneDesc"></p>
+    <a class="download-btn iphone-btn" id="iphoneButton" href="https://fixhomeuae.github.io/fixhome-app/"></a>
+    <ol class="steps">
+      <li id="iphoneStep1"></li>
+      <li id="iphoneStep2"></li>
+      <li id="iphoneStep3"></li>
+      <li id="iphoneStep4"></li>
+    </ol>
+    <p class="note" id="iphoneNote"></p>
+  </div>
+</div>
+
+<a class="home-link" id="homeLink" href="index.html"></a>
+
+<footer id="footer">© 2026 FixHome UAE | Your Home. Our Care.</footer>
+
+<script>
+const translations = {
+  en: {
+    pageTitle: 'FixHome | Download the App',
+    heading: 'Download the FixHome App',
+    subtitle: 'Choose your phone type and we will show you the right way.',
+    detectedAndroid: 'We detected an Android phone.',
+    detectedIos: 'We detected an iPhone or iPad.',
+    detectedOther: 'We could not detect your device. Please choose below.',
+    tabAndroid: '🤖 Android',
+    tabIphone: '🍎 iPhone',
+    showBoth: 'Show both options',
+    androidTitle: 'Install the app on Android',
+    androidDesc: 'Download the app file and install it directly on your phone. It will appear in your app list and open without a browser.',
+    androidButton: '⬇️ Download the Android app',
+    androidStep1: 'Tap the download button.',
+    androidStep2: 'Open the file after the download finishes.',
+    androidStep3: 'If your phone asks, allow your browser to install apps.',
+    androidStep4: 'If Play Protect shows a warning, tap “Install anyway”.',
+    androidNote: 'If the download does not start, open this page in the Chrome browser and try again.',
+    iphoneTitle: 'Add the app to your iPhone',
+    iphoneDesc: 'iPhone does not allow installing an app file directly, so add FixHome to your Home Screen from the Safari browser. It will open like an app from its icon.',
+    iphoneButton: 'Open FixHome in Safari',
+    iphoneStep1: 'Tap the button above to open FixHome, and make sure you are in the Safari browser.',
+    iphoneStep2: 'Tap the Share button.',
+    iphoneStep3: 'Choose “Add to Home Screen”.',
+    iphoneStep4: 'Tap “Add”, and the FixHome icon will appear on your screen.',
+    iphoneNote: 'This is the official way on iPhone for now.',
+    homeLink: 'Back to the home page',
+    footer: '© 2026 FixHome UAE | Your Home. Our Care.'
+  },
+  ar: {
+    pageTitle: 'FixHome | تنزيل التطبيق',
+    heading: 'نزّل تطبيق FixHome',
+    subtitle: 'اختر نوع هاتفك، وسنرشدك إلى الطريقة الصحيحة.',
+    detectedAndroid: 'اكتشفنا أن هاتفك أندرويد.',
+    detectedIos: 'اكتشفنا أن جهازك آيفون أو آيباد.',
+    detectedOther: 'لم نتمكن من اكتشاف نوع جهازك، اختر من الأسفل.',
+    tabAndroid: '🤖 أندرويد',
+    tabIphone: '🍎 آيفون',
+    showBoth: 'عرض الخيارين',
+    androidTitle: 'ثبّت التطبيق على أندرويد',
+    androidDesc: 'نزّل ملف التطبيق وثبّته مباشرة على هاتفك، وسيظهر في قائمة التطبيقات ويفتح من دون متصفح.',
+    androidButton: '⬇️ نزّل التطبيق لأندرويد',
+    androidStep1: 'اضغط زر التنزيل.',
+    androidStep2: 'افتح الملف بعد اكتمال التنزيل.',
+    androidStep3: 'إذا طلب الهاتف الإذن، اسمح للمتصفح بتثبيت التطبيقات.',
+    androidStep4: 'إذا ظهر تحذير من Play Protect، اضغط «التثبيت على أي حال».',
+    androidNote: 'إذا لم يبدأ التنزيل، افتح هذه الصفحة في متصفح Chrome وحاول مرة أخرى.',
+    iphoneTitle: 'أضف التطبيق إلى آيفون',
+    iphoneDesc: 'لا يسمح آيفون بتثبيت ملف تطبيق مباشرة، لذلك أضف FixHome إلى الشاشة الرئيسية من متصفح Safari، وسيفتح مثل التطبيق من أيقونته.',
+    iphoneButton: 'افتح FixHome في Safari',
+    iphoneStep1: 'اضغط الزر أعلاه لفتح FixHome، وتأكد أنك في متصفح Safari.',
+    iphoneStep2: 'اضغط زر المشاركة.',
+    iphoneStep3: 'اختر «إضافة إلى الشاشة الرئيسية».',
+    iphoneStep4: 'اضغط «إضافة»، وستظهر أيقونة FixHome على شاشتك.',
+    iphoneNote: 'هذه هي الطريقة الرسمية على آيفون في الوقت الحالي.',
+    homeLink: 'العودة إلى الصفحة الرئيسية',
+    footer: '© 2026 FixHome UAE | منزلك مسؤوليتنا'
+  },
+  ur: {
+    pageTitle: 'FixHome | ایپ ڈاؤن لوڈ کریں',
+    heading: 'FixHome ایپ ڈاؤن لوڈ کریں',
+    subtitle: 'اپنے فون کی قسم منتخب کریں، ہم آپ کو درست طریقہ بتائیں گے۔',
+    detectedAndroid: 'ہمیں معلوم ہوا ہے کہ آپ کا فون اینڈرائیڈ ہے۔',
+    detectedIos: 'ہمیں معلوم ہوا ہے کہ آپ کی ڈیوائس آئی فون یا آئی پیڈ ہے۔',
+    detectedOther: 'ہم آپ کی ڈیوائس کی قسم معلوم نہیں کر سکے، نیچے سے منتخب کریں۔',
+    tabAndroid: '🤖 اینڈرائیڈ',
+    tabIphone: '🍎 آئی فون',
+    showBoth: 'دونوں اختیارات دکھائیں',
+    androidTitle: 'اینڈرائیڈ پر ایپ انسٹال کریں',
+    androidDesc: 'ایپ فائل ڈاؤن لوڈ کر کے براہِ راست اپنے فون پر انسٹال کریں؛ یہ ایپس کی فہرست میں ظاہر ہوگی اور براؤزر کے بغیر کھلے گی۔',
+    androidButton: '⬇️ اینڈرائیڈ کے لیے ایپ ڈاؤن لوڈ کریں',
+    androidStep1: 'ڈاؤن لوڈ بٹن دبائیں۔',
+    androidStep2: 'ڈاؤن لوڈ مکمل ہونے کے بعد فائل کھولیں۔',
+    androidStep3: 'اگر فون اجازت مانگے تو براؤزر کو ایپس انسٹال کرنے کی اجازت دیں۔',
+    androidStep4: 'اگر Play Protect کی وارننگ آئے تو «بہر حال انسٹال کریں» دبائیں۔',
+    androidNote: 'اگر ڈاؤن لوڈ شروع نہ ہو تو یہ صفحہ Chrome براؤزر میں کھول کر دوبارہ کوشش کریں۔',
+    iphoneTitle: 'آئی فون پر ایپ شامل کریں',
+    iphoneDesc: 'آئی فون ایپ فائل کو براہِ راست انسٹال کرنے کی اجازت نہیں دیتا، اس لیے Safari براؤزر سے FixHome کو ہوم اسکرین میں شامل کریں؛ یہ اپنے آئیکن سے ایپ کی طرح کھلے گی۔',
+    iphoneButton: 'Safari میں FixHome کھولیں',
+    iphoneStep1: 'اوپر والا بٹن دبا کر FixHome کھولیں اور یقینی بنائیں کہ آپ Safari براؤزر میں ہیں۔',
+    iphoneStep2: 'شیئر بٹن دبائیں۔',
+    iphoneStep3: '«ہوم اسکرین میں شامل کریں» منتخب کریں۔',
+    iphoneStep4: '«شامل کریں» دبائیں، FixHome کا آئیکن آپ کی اسکرین پر ظاہر ہو جائے گا۔',
+    iphoneNote: 'فی الحال آئی فون پر یہی سرکاری طریقہ ہے۔',
+    homeLink: 'ہوم پیج پر واپس جائیں',
+    footer: '© 2026 FixHome UAE | آپ کا گھر، ہماری ذمہ داری۔'
+  }
+};
+
+let currentLang = 'en';
+const ua = navigator.userAgent || '';
+const isAndroid = /Android/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const detectedDevice = isAndroid ? 'android' : (isIOS ? 'iphone' : 'other');
+let currentPanel = detectedDevice === 'other' ? 'both' : detectedDevice;
+
+function showPanel(which) {
+  currentPanel = which;
+  document.getElementById('panelAndroid').classList.toggle('visible', which === 'android' || which === 'both');
+  document.getElementById('panelIphone').classList.toggle('visible', which === 'iphone' || which === 'both');
+  document.getElementById('tabAndroid').classList.toggle('active', which === 'android');
+  document.getElementById('tabIphone').classList.toggle('active', which === 'iphone');
+}
+
+function setLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  currentLang = lang;
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+  document.title = words.pageTitle;
+  ['heading','subtitle','tabAndroid','tabIphone','showBoth',
+   'androidTitle','androidDesc','androidButton','androidStep1','androidStep2','androidStep3','androidStep4','androidNote',
+   'iphoneTitle','iphoneDesc','iphoneButton','iphoneStep1','iphoneStep2','iphoneStep3','iphoneStep4','iphoneNote',
+   'homeLink','footer']
+    .forEach(id => { const el = document.getElementById(id); if (el && words[id]) el.textContent = words[id]; });
+  document.getElementById('detected').textContent =
+    detectedDevice === 'android' ? words.detectedAndroid :
+    detectedDevice === 'iphone' ? words.detectedIos : words.detectedOther;
+  document.getElementById('homeLink').href = 'index.html?lang=' + lang;
+  document.querySelectorAll('.lang').forEach(button =>
+    button.classList.toggle('active', button.dataset.lang === lang));
+  try { localStorage.setItem('fixhome-lang', lang); } catch (e) {}
+}
+
+let savedLanguage = 'en';
+try { savedLanguage = localStorage.getItem('fixhome-lang') || 'en'; } catch (e) {}
+const urlLang = new URLSearchParams(location.search).get('lang');
+setLanguage(urlLang || savedLanguage);
+showPanel(currentPanel);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/fixhome-app/service-worker.js");
+}
+</script>
+</body>
+</html>

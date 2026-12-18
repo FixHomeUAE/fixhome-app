@@ -1,4 +1,4 @@
-const CACHE_NAME = "fixhome-v12";
+const CACHE_NAME = "fixhome-v13";
 
 const FILES_TO_CACHE = [
   "/fixhome-app/",
@@ -8,7 +8,8 @@ const FILES_TO_CACHE = [
   "/fixhome-app/icon-192.png",
   "/fixhome-app/icon-512.png",
   "/fixhome-app/apple-touch-icon.png",
-  "/fixhome-app/technician-registration.html"
+  "/fixhome-app/technician-registration.html",
+  "/fixhome-app/download.html"
 ];
 
 self.addEventListener("install", (event) => {
