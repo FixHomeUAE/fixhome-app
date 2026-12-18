@@ -98,10 +98,9 @@ textarea{min-height:88px;resize:vertical}
         </select>
       </div>
       <div class="field">
-        <label for="experience" data-i18n="experience">Years of experience *</label>
+        <label for="experience" data-i18n="experience">Years of experience in the UAE (minimum 1 year) *</label>
         <select id="experience" name="experience" required>
           <option value="" data-i18n="choose">Choose</option>
-          <option value="Less than 1 year" data-i18n="exp1">Less than 1 year</option>
           <option value="1-3 years" data-i18n="exp2">1–3 years</option>
           <option value="3-5 years" data-i18n="exp3">3–5 years</option>
           <option value="5-10 years" data-i18n="exp4">5–10 years</option>
@@ -207,7 +206,7 @@ const translations = {
     abuDhabi:'Abu Dhabi', dubai:'Dubai', sharjah:'Sharjah', ajman:'Ajman', ummAlQuwain:'Umm Al Quwain', rasAlKhaimah:'Ras Al Khaimah', fujairah:'Fujairah',
     areas:'Areas you cover *', areasPlaceholder:'Areas or neighborhoods',
     service:'Main service *', ac:'AC & Refrigeration', electrical:'Electrical', plumbing:'Plumbing', general:'General Maintenance',
-    experience:'Years of experience *', exp1:'Less than 1 year', exp2:'1–3 years', exp3:'3–5 years', exp4:'5–10 years', exp5:'More than 10 years',
+    experience:'Years of experience in the UAE (minimum 1 year) *', exp1:'Less than 1 year', exp2:'1–3 years', exp3:'3–5 years', exp4:'5–10 years', exp5:'More than 10 years',
     specialties:'Your specialties', specialtiesPlaceholder:'Example: split AC, water heaters, leak repair',
     languages:'Languages you speak', arabic:'Arabic', english:'English', urdu:'Urdu', hindi:'Hindi',
     transport:'Transport *', ownCar:'Own car', motorcycle:'Motorcycle', companyTransport:'Company transport', noTransport:'No transport',
@@ -227,7 +226,7 @@ const translations = {
     abuDhabi:'أبوظبي', dubai:'دبي', sharjah:'الشارقة', ajman:'عجمان', ummAlQuwain:'أم القيوين', rasAlKhaimah:'رأس الخيمة', fujairah:'الفجيرة',
     areas:'المناطق التي تغطيها *', areasPlaceholder:'المناطق أو الأحياء',
     service:'الخدمة الرئيسية *', ac:'تكييف وتبريد', electrical:'كهرباء', plumbing:'سباكة', general:'صيانة عامة',
-    experience:'سنوات الخبرة *', exp1:'أقل من سنة', exp2:'1–3 سنوات', exp3:'3–5 سنوات', exp4:'5–10 سنوات', exp5:'أكثر من 10 سنوات',
+    experience:'سنوات الخبرة داخل الإمارات (سنة على الأقل) *', exp1:'أقل من سنة', exp2:'1–3 سنوات', exp3:'3–5 سنوات', exp4:'5–10 سنوات', exp5:'أكثر من 10 سنوات',
     specialties:'تخصصاتك الدقيقة', specialtiesPlaceholder:'مثال: تكييف سبليت، سخانات مياه، إصلاح تسربات',
     languages:'اللغات التي تتحدثها', arabic:'العربية', english:'الإنجليزية', urdu:'الأوردية', hindi:'الهندية',
     transport:'وسيلة النقل *', ownCar:'سيارة خاصة', motorcycle:'دراجة نارية', companyTransport:'نقل الشركة', noTransport:'لا توجد وسيلة نقل',
@@ -247,7 +246,7 @@ const translations = {
     abuDhabi:'ابوظہبی', dubai:'دبئی', sharjah:'شارجہ', ajman:'عجمان', ummAlQuwain:'ام القیوین', rasAlKhaimah:'راس الخیمہ', fujairah:'فجیرہ',
     areas:'آپ کن علاقوں میں کام کرتے ہیں؟ *', areasPlaceholder:'علاقے یا محلے',
     service:'اہم سروس *', ac:'ایئر کنڈیشننگ اور ریفریجریشن', electrical:'بجلی', plumbing:'پلمبنگ', general:'عام دیکھ بھال',
-    experience:'تجربے کے سال *', exp1:'ایک سال سے کم', exp2:'1–3 سال', exp3:'3–5 سال', exp4:'5–10 سال', exp5:'10 سال سے زیادہ',
+    experience:'متحدہ عرب امارات میں تجربے کے سال (کم از کم 1 سال) *', exp1:'ایک سال سے کم', exp2:'1–3 سال', exp3:'3–5 سال', exp4:'5–10 سال', exp5:'10 سال سے زیادہ',
     specialties:'آپ کی خصوصی مہارتیں', specialtiesPlaceholder:'مثال: اسپلٹ اے سی، واٹر ہیٹر، رساؤ کی مرمت',
     languages:'آپ کون سی زبانیں بولتے ہیں؟', arabic:'عربی', english:'انگریزی', urdu:'اردو', hindi:'ہندی',
     transport:'نقل و حمل *', ownCar:'اپنی گاڑی', motorcycle:'موٹر سائیکل', companyTransport:'کمپنی کی گاڑی', noTransport:'کوئی گاڑی نہیں',
@@ -300,7 +299,7 @@ document.getElementById('registrationForm').addEventListener('submit', function 
     'المناطق: ' + data.get('areas'),
     'الخدمة الرئيسية: ' + data.get('service'),
     'التخصصات: ' + (data.get('specialties') || '-'),
-    'سنوات الخبرة: ' + data.get('experience'),
+    'سنوات الخبرة داخل الإمارات: ' + data.get('experience'),
     'اللغات: ' + languages,
     'وسيلة النقل: ' + data.get('transport'),
     'الأدوات: ' + data.get('tools'),
