@@ -170,6 +170,14 @@ textarea{min-height:88px;resize:vertical}
     </div>
 
     <div class="field">
+      <label for="cv" data-i18n="cv">CV (optional)</label>
+      <select id="cv" name="cv">
+        <option value="Will attach CV on WhatsApp" data-i18n="cvYes">I will attach my CV on WhatsApp</option>
+        <option value="No CV" data-i18n="cvNo">I do not have a CV</option>
+      </select>
+    </div>
+
+    <div class="field">
       <label for="notes" data-i18n="notes">Anything else we should know?</label>
       <textarea id="notes" name="notes"></textarea>
     </div>
@@ -205,8 +213,9 @@ const translations = {
     tools:'Do you have your own tools? *', fullTools:'Yes, full tools', basicTools:'Basic tools only', noTools:'No',
     availability:'Availability *', fullTime:'Full-time', partTime:'Part-time', evenings:'Evenings and weekends', emergencies:'Emergencies too',
     workStatus:'Current work status *', independent:'Independent', employee:'Company employee', looking:'Looking for work',
+    cv:'CV (optional) — it strengthens your application and speeds up review', cvYes:'I will attach my CV on WhatsApp', cvNo:'I do not have a CV',
     notes:'Anything else we should know?',
-    photosNote:'After sending, please attach photos of your previous work in the same WhatsApp chat. Do not send ID copies at this stage.',
+    photosNote:'After sending, please attach your CV (optional) and photos of your previous work in the same WhatsApp chat. A CV is not required, but it strengthens your application and speeds up review. Do not send ID copies at this stage.',
     consent:'I agree to be contacted about my application, and I understand that registration does not mean approval.',
     submit:'Send registration via WhatsApp', back:'Back to FixHome'
   },
@@ -224,8 +233,9 @@ const translations = {
     tools:'هل لديك أدواتك الخاصة؟ *', fullTools:'نعم، أدوات كاملة', basicTools:'أدوات أساسية فقط', noTools:'لا',
     availability:'أوقات التوفر *', fullTime:'دوام كامل', partTime:'دوام جزئي', evenings:'مساءً وفي عطلة نهاية الأسبوع', emergencies:'الطوارئ أيضًا',
     workStatus:'وضع العمل الحالي *', independent:'مستقل', employee:'موظف في شركة', looking:'أبحث عن عمل',
+    cv:'السيرة الذاتية CV (اختيارية) — تقوّي فرص قبولك وتسرّع المراجعة', cvYes:'سأرفق سيرتي الذاتية على واتساب', cvNo:'ليس لدي سيرة ذاتية',
     notes:'هل يوجد شيء آخر يجب أن نعرفه؟',
-    photosNote:'بعد الإرسال، أرفق صور أعمالك السابقة في محادثة الواتساب نفسها. لا ترسل نسخ الهوية في هذه المرحلة.',
+    photosNote:'بعد الإرسال، أرفق سيرتك الذاتية (اختيارية) وصور أعمالك السابقة في محادثة الواتساب نفسها. السيرة الذاتية ليست شرطًا، لكنها تقوّي فرص قبولك وتسرّع المراجعة. لا ترسل نسخ الهوية في هذه المرحلة.',
     consent:'أوافق على التواصل معي بخصوص طلبي، وأفهم أن التسجيل لا يعني الاعتماد.',
     submit:'إرسال التسجيل عبر واتساب', back:'العودة إلى FixHome'
   },
@@ -243,8 +253,9 @@ const translations = {
     tools:'کیا آپ کے پاس اپنے اوزار ہیں؟ *', fullTools:'جی ہاں، مکمل اوزار', basicTools:'صرف بنیادی اوزار', noTools:'نہیں',
     availability:'دستیابی *', fullTime:'فل ٹائم', partTime:'پارٹ ٹائم', evenings:'شام اور ویک اینڈ', emergencies:'ایمرجنسی بھی',
     workStatus:'موجودہ کام کی صورتحال *', independent:'خود مختار', employee:'کمپنی کا ملازم', looking:'کام تلاش کر رہا ہوں',
+    cv:'سی وی (اختیاری) — اس سے آپ کی درخواست مضبوط ہوگی اور جائزہ جلد ہوگا', cvYes:'میں واٹس ایپ پر اپنی سی وی بھیجوں گا', cvNo:'میرے پاس سی وی نہیں ہے',
     notes:'کیا کوئی اور بات ہے جو ہمیں معلوم ہونی چاہیے؟',
-    photosNote:'بھیجنے کے بعد، اسی واٹس ایپ چیٹ میں اپنے پچھلے کام کی تصاویر بھیجیں۔ اس مرحلے پر شناختی کارڈ کی کاپی نہ بھیجیں۔',
+    photosNote:'بھیجنے کے بعد، اسی واٹس ایپ چیٹ میں اپنی سی وی (اختیاری) اور پچھلے کام کی تصاویر بھیجیں۔ سی وی لازمی نہیں ہے، لیکن اس سے آپ کی درخواست مضبوط ہوگی اور جائزہ جلد ہوگا۔ اس مرحلے پر شناختی کارڈ کی کاپی نہ بھیجیں۔',
     consent:'میں اپنی درخواست کے بارے میں رابطے پر متفق ہوں، اور سمجھتا ہوں کہ رجسٹریشن کا مطلب منظوری نہیں ہے۔',
     submit:'واٹس ایپ کے ذریعے رجسٹریشن بھیجیں', back:'FixHome پر واپس جائیں'
   }
@@ -294,10 +305,11 @@ document.getElementById('registrationForm').addEventListener('submit', function 
     'الأدوات: ' + data.get('tools'),
     'التوفر: ' + data.get('availability'),
     'وضع العمل: ' + data.get('workStatus'),
+    'السيرة الذاتية: ' + data.get('cv'),
     'ملاحظات: ' + (data.get('notes') || '-'),
     'لغة النموذج: ' + currentLanguage,
     '',
-    'سأرفق صور أعمالي السابقة في هذه المحادثة.'
+    'سأرفق سيرتي الذاتية إن وجدت وصور أعمالي السابقة في هذه المحادثة.'
   ];
   window.open('https://wa.me/971528433991?text=' + encodeURIComponent(lines.join('\n')), '_blank');
 });

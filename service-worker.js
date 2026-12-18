@@ -1,4 +1,4 @@
-const CACHE_NAME = "fixhome-v3";
+const CACHE_NAME = "fixhome-v4";
 
 const FILES_TO_CACHE = [
   "/fixhome-app/",
