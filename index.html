@@ -29,6 +29,8 @@ h2{font-size:28px}
 .card .emoji{font-size:42px}
 .card h3{margin-bottom:8px}
 .card p{color:#65758a}
+.card .price{color:#102f59;font-weight:bold;font-size:18px}
+.visit-info{font-weight:bold;color:#102f59 !important}
 .contact{background:#eaf3ff;padding:35px 15px;text-align:center}
 .whatsapp{display:inline-block;background:#168c53;color:white;padding:14px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
 footer{background:#102f59;color:white;text-align:center;padding:20px}
@@ -52,6 +54,7 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
   <div class="hero">
     <h1 id="title">Your Home. Our Care.</h1>
     <p id="subtitle">Reliable home maintenance services across all Emirates of the UAE.</p>
+    <p class="visit-info" id="visitInfo">Visit & inspection: AED 100, deducted from the repair. Daily 8 AM–10 PM.</p>
     <a class="primary" id="request" href="https://sites.google.com/view/fixhome-uae" target="_blank" rel="noopener">Request a Service</a>
   </div>
 
@@ -62,21 +65,25 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
         <div class="emoji">❄️</div>
         <h3 id="s1">AC &amp; Refrigeration</h3>
         <p id="d1">Air conditioning installation and maintenance.</p>
+        <p class="price" id="p1">From AED 149</p>
       </div>
       <div class="card">
         <div class="emoji">⚡</div>
         <h3 id="s2">Electrical Services</h3>
         <p id="d2">Home electrical repair and maintenance.</p>
+        <p class="price" id="p2">From AED 129</p>
       </div>
       <div class="card">
         <div class="emoji">🚰</div>
         <h3 id="s3">Plumbing Services</h3>
         <p id="d3">Water leaks, pipes and plumbing repairs.</p>
+        <p class="price" id="p3">From AED 129</p>
       </div>
       <div class="card">
         <div class="emoji">🛠️</div>
         <h3 id="s4">General Maintenance</h3>
         <p id="d4">General home repair and maintenance.</p>
+        <p class="price" id="p4">From AED 99</p>
       </div>
     </div>
   </section>
@@ -100,6 +107,8 @@ const translations = {
   en: {
     title: 'Your Home. Our Care.',
     subtitle: 'Reliable home maintenance services across all Emirates of the UAE.',
+    visitInfo: 'Visit & inspection: AED 100, deducted from the repair. Daily 8 AM–10 PM.',
+    p1: 'From AED 149', p2: 'From AED 129', p3: 'From AED 129', p4: 'From AED 99',
     request: 'Request a Service',
     servicesTitle: 'Our Services',
     s1: 'AC & Refrigeration',
@@ -122,6 +131,8 @@ const translations = {
   ar: {
     title: 'منزلك مسؤوليتنا',
     subtitle: 'خدمات صيانة منزلية موثوقة في جميع إمارات دولة الإمارات.',
+    visitInfo: 'رسوم الزيارة والكشف: 100 درهم، تُخصم من قيمة الإصلاح. يوميًا 8 صباحًا إلى 10 مساءً.',
+    p1: 'يبدأ من 149 درهمًا', p2: 'يبدأ من 129 درهمًا', p3: 'يبدأ من 129 درهمًا', p4: 'يبدأ من 99 درهمًا',
     request: 'اطلب خدمة الآن',
     servicesTitle: 'خدماتنا',
     s1: 'تكييف وتبريد',
@@ -144,6 +155,8 @@ const translations = {
   ur: {
     title: 'آپ کا گھر، ہماری ذمہ داری۔',
     subtitle: 'متحدہ عرب امارات کی تمام امارتوں میں قابلِ اعتماد گھریلو مرمت کی خدمات۔',
+    visitInfo: 'وزٹ اور معائنہ: 100 درہم، مرمت کی قیمت سے منہا ہوگا۔ روزانہ صبح 8 سے رات 10 بجے۔',
+    p1: '149 درہم سے شروع', p2: '129 درہم سے شروع', p3: '129 درہم سے شروع', p4: '99 درہم سے شروع',
     request: 'ابھی سروس کی درخواست کریں',
     servicesTitle: 'ہماری خدمات',
     s1: 'ایئر کنڈیشننگ اور ریفریجریشن',
@@ -170,7 +183,7 @@ function setLanguage(lang) {
   const words = translations[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
-  ['title','subtitle','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech']
+  ['title','subtitle','visitInfo','p1','p2','p3','p4','request','servicesTitle','s1','d1','s2','d2','s3','d3','s4','d4','contactTitle','contactText','whatsapp','footer','bottomOrder','bottomTech']
     .forEach(id => document.getElementById(id).textContent = words[id]);
   document.getElementById('bottomOrder').href =
     'https://wa.me/971528433991?text=' + encodeURIComponent(words.orderMessage);
