@@ -26,7 +26,6 @@ button,a{cursor:pointer}
 .hero{text-align:center;padding:50px 18px 10px}
 .hero h1{font-size:38px;margin:0 0 12px}
 .hero p{font-size:18px;color:#52677f;margin:0 auto;max-width:640px;line-height:1.6}
-.detected{display:inline-block;background:#eaf3ff;border:1px solid #c7dcf5;color:#102f59;font-weight:bold;border-radius:999px;padding:9px 18px;margin-top:18px}
 .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:26px 16px 4px}
 .tab{background:white;color:#102f59;border:2px solid #dbe4f0;border-radius:12px;padding:14px 30px;font-weight:bold;font-size:17px}
 .tab.active{background:#102f59;border-color:#102f59;color:white}
@@ -58,7 +57,6 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 <div class="hero">
   <h1 id="heading">Download the FixHome App</h1>
   <p id="subtitle">Choose your phone type and we will show you the right way.</p>
-  <div class="detected" id="detected"></div>
 </div>
 
 <div class="tabs">
@@ -107,9 +105,6 @@ const translations = {
     pageTitle: 'FixHome | Download the App',
     heading: 'Download the FixHome App',
     subtitle: 'Choose your phone type and we will show you the right way.',
-    detectedAndroid: 'We detected an Android phone.',
-    detectedIos: 'We detected an iPhone or iPad.',
-    detectedOther: 'We could not detect your device. Please choose below.',
     tabAndroid: '🤖 Android',
     tabIphone: '🍎 iPhone',
     showBoth: 'Show both options',
@@ -136,9 +131,6 @@ const translations = {
     pageTitle: 'FixHome | تنزيل التطبيق',
     heading: 'نزّل تطبيق FixHome',
     subtitle: 'اختر نوع هاتفك، وسنرشدك إلى الطريقة الصحيحة.',
-    detectedAndroid: 'اكتشفنا أن هاتفك أندرويد.',
-    detectedIos: 'اكتشفنا أن جهازك آيفون أو آيباد.',
-    detectedOther: 'لم نتمكن من اكتشاف نوع جهازك، اختر من الأسفل.',
     tabAndroid: '🤖 أندرويد',
     tabIphone: '🍎 آيفون',
     showBoth: 'عرض الخيارين',
@@ -165,9 +157,6 @@ const translations = {
     pageTitle: 'FixHome | ایپ ڈاؤن لوڈ کریں',
     heading: 'FixHome ایپ ڈاؤن لوڈ کریں',
     subtitle: 'اپنے فون کی قسم منتخب کریں، ہم آپ کو درست طریقہ بتائیں گے۔',
-    detectedAndroid: 'ہمیں معلوم ہوا ہے کہ آپ کا فون اینڈرائیڈ ہے۔',
-    detectedIos: 'ہمیں معلوم ہوا ہے کہ آپ کی ڈیوائس آئی فون یا آئی پیڈ ہے۔',
-    detectedOther: 'ہم آپ کی ڈیوائس کی قسم معلوم نہیں کر سکے، نیچے سے منتخب کریں۔',
     tabAndroid: '🤖 اینڈرائیڈ',
     tabIphone: '🍎 آئی فون',
     showBoth: 'دونوں اختیارات دکھائیں',
@@ -220,9 +209,6 @@ function setLanguage(lang) {
    'iphoneTitle','iphoneDesc','iphoneButton','iphoneStep1','iphoneStep2','iphoneStep3','iphoneStep4','iphoneNote',
    'homeLink','footer']
     .forEach(id => { const el = document.getElementById(id); if (el && words[id]) el.textContent = words[id]; });
-  document.getElementById('detected').textContent =
-    detectedDevice === 'android' ? words.detectedAndroid :
-    detectedDevice === 'iphone' ? words.detectedIos : words.detectedOther;
   document.getElementById('homeLink').href = 'index.html?lang=' + lang;
   document.querySelectorAll('.lang').forEach(button =>
     button.classList.toggle('active', button.dataset.lang === lang));
