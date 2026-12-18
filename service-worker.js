@@ -1,10 +1,13 @@
-const CACHE_NAME = "fixhome-v8";
+const CACHE_NAME = "fixhome-v9";
 
 const FILES_TO_CACHE = [
   "/fixhome-app/",
   "/fixhome-app/index.html",
   "/fixhome-app/manifest.json",
   "/fixhome-app/icon.svg",
+  "/fixhome-app/icon-192.png",
+  "/fixhome-app/icon-512.png",
+  "/fixhome-app/apple-touch-icon.png",
   "/fixhome-app/technician-registration.html"
 ];
 
