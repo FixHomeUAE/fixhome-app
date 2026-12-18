@@ -44,7 +44,7 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
 .bottom-order{background:#168c53}
 .bottom-tech{background:#ff8b25}
 .install-btn{display:none;background:#102f59;color:white;border:0;padding:13px 24px;border-radius:9px;font-weight:bold;margin-top:14px;font-size:16px}
-.install-hint{color:#52677f;font-size:15px;margin-top:12px}
+.install-hint{display:none;color:#52677f;font-size:15px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -61,7 +61,7 @@ footer{background:#102f59;color:white;text-align:center;padding:20px}
   <div class="hero">
     <h1 id="title">Your Home. Our Care.</h1>
     <p id="subtitle">Reliable home maintenance services across the UAE.</p>
-    <p class="visit-info" id="visitInfo">Visit & inspection: AED 50, deducted from the repair. Daily 8 AM–10 PM.</p>
+    <p class="visit-info" id="visitInfo">Visit & inspection: AED 50, deducted from the repair. Daily 8 AM–10 PM. Emergency outside working hours: +50% on labour. Spare parts charged separately; final price approved by you before work starts.</p>
     <br><button class="install-btn" id="installBtn" type="button">Install FixHome App</button>
     <p class="install-hint" id="installHint"></p>
     <a class="primary" id="request" href="https://sites.google.com/view/fixhome-uae" target="_blank" rel="noopener">Request a Service</a>
@@ -116,7 +116,7 @@ const translations = {
   en: {
     title: 'Your Home. Our Care.',
     subtitle: 'Reliable home maintenance services across the UAE.',
-    visitInfo: 'Visit & inspection: AED 50, deducted from the repair. Daily 8 AM–10 PM.',
+    visitInfo: 'Visit & inspection: AED 50, deducted from the repair. Daily 8 AM–10 PM. Emergency outside working hours: +50% on labour. Spare parts charged separately; final price approved by you before work starts.',
     installBtn: 'Install FixHome App',
     installHint: 'On iPhone: tap Share, then Add to Home Screen.',
     p1: 'From AED 149', p2: 'From AED 129', p3: 'From AED 129', p4: 'From AED 99',
@@ -142,7 +142,7 @@ const translations = {
   ar: {
     title: 'منزلك مسؤوليتنا',
     subtitle: 'خدمات صيانة منزلية موثوقة في جميع أنحاء الإمارات.',
-    visitInfo: 'رسوم الزيارة والكشف: 50 درهمًا، تُخصم من قيمة الإصلاح. يوميًا 8 صباحًا إلى 10 مساءً.',
+    visitInfo: 'رسوم الزيارة والكشف: 50 درهمًا، تُخصم من قيمة الإصلاح. يوميًا 8 صباحًا إلى 10 مساءً. الطوارئ خارج ساعات العمل: +50% على الأجور. قطع الغيار منفصلة، والسعر النهائي بموافقتك قبل بدء الشغل.',
     installBtn: 'ثبّت تطبيق FixHome',
     installHint: 'على آيفون: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.',
     p1: 'يبدأ من 149 درهمًا', p2: 'يبدأ من 129 درهمًا', p3: 'يبدأ من 129 درهمًا', p4: 'يبدأ من 99 درهمًا',
@@ -168,7 +168,7 @@ const translations = {
   ur: {
     title: 'آپ کا گھر، ہماری ذمہ داری۔',
     subtitle: 'متحدہ عرب امارات بھر میں قابلِ اعتماد گھریلو مرمت کی خدمات۔',
-    visitInfo: 'وزٹ اور معائنہ: 50 درہم، مرمت کی قیمت سے منہا ہوگا۔ روزانہ صبح 8 سے رات 10 بجے۔',
+    visitInfo: 'وزٹ اور معائنہ: 50 درہم، مرمت کی قیمت سے منہا ہوگا۔ روزانہ صبح 8 سے رات 10 بجے۔ اوقاتِ کار سے باہر ایمرجنسی: مزدوری پر +50%۔ اسپیئر پارٹس الگ سے؛ حتمی قیمت کام شروع ہونے سے پہلے آپ کی منظوری سے۔',
     installBtn: 'FixHome ایپ انسٹال کریں',
     installHint: 'آئی فون پر: شیئر دبائیں، پھر ہوم اسکرین میں شامل کریں۔',
     p1: '149 درہم سے شروع', p2: '129 درہم سے شروع', p3: '129 درہم سے شروع', p4: '99 درہم سے شروع',
@@ -216,6 +216,9 @@ setLanguage(savedLanguage);
 </script>
 
 <script>
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (isIOS) document.getElementById("installHint").style.display = "block";
 let installPrompt = null;
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
